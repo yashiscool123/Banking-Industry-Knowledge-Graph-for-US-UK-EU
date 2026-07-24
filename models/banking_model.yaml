@@ -1,0 +1,608 @@
+# Banking Industry Data Model for US, UK, EU & India
+# Version: 2.0.0 (Expanded, now covering 4 jurisdictions)
+# GraphRAG Compatible - Node and Edge definitions
+
+metadata:
+  name: Banking Industry Ontology - US, UK, EU & India
+  version: 2.0.0
+  description: >
+    Comprehensive ontology for banking covering US, UK, EU, and India (4 jurisdictions) with 23 entity types,
+     28 relationship types, regulatory detail, ESG, open banking, digital assets,
+     model risk, branches, cards, loans, collateral, applications, and compliance, plus India Stack / Account Aggregator / UPI.
+  license: MIT
+  tags: [banking, finance, ontology, us, uk, eu, india, in, graphrag, knowledge-graph, esg, open-banking]
+
+nodes:
+  FinancialInstitution:
+    description: A regulated entity providing financial services
+    parent_class: schema:Organization
+    attributes:
+      institutionId: { type: string, required: true, example: "FI-US-001" }
+      name: { type: string, required: true, example: "JPMorgan Chase" }
+      institutionType: { type: enum, values: [bank, credit_union, building_society, neo_bank, savings_association, investment_bank], example: "bank" }
+      jurisdiction: { type: enum, values: [US, UK, EU, IN], example: "US" }
+      country: { type: string, example: "United States" }
+      regulator: { type: string, example: "Federal Reserve / OCC / FDIC / RBI" }
+      totalAssets: { type: float, example: 3874.0 }
+      foundedYear: { type: int, example: 1799 }
+      digitalOnly: { type: boolean, example: false }
+      swiftBic: { type: string, example: "CHASUS33" }
+      leiCode: { type: string, example: "7H6GL4QY2SXJ6L6K9H72" }
+      abaRouting: { type: string, example: "021000021" }
+      sortCode: { type: string, example: "60-00-01" }
+      euBankId: { type: string, example: "DE12345678" }
+      ifscCode: { type: string, example: "SBIN0001234", description: "Indian Financial System Code (IFSC)" }
+      creditRatingMoody: { type: string, example: "Aa2" }
+      creditRatingSP: { type: string, example: "AA-" }
+      cet1Ratio: { type: float, example: 13.5, description: "Common Equity Tier 1 ratio (%)" }
+      totalCapitalRatio: { type: float, example: 15.2 }
+      leverageRatio: { type: float, example: 5.8 }
+      lcrPercent: { type: float, example: 128, description: "Liquidity Coverage Ratio (%)" }
+      nsfrPercent: { type: float, example: 115, description: "Net Stable Funding Ratio (%)" }
+      employeeCount: { type: int, example: 293000 }
+      headquartersCity: { type: string, example: "New York" }
+      website: { type: string, example: "www.jpmorganchase.com" }
+
+  Customer:
+    description: An individual or organization with banking relationships
+    parent_class: schema:Person
+    attributes:
+      customerId: { type: string, required: true, example: "CUST-US-001" }
+      customerType: { type: enum, values: [retail, smb, corporate, institutional, private_banking], example: "retail" }
+      name: { type: string, example: "John Doe" }
+      jurisdiction: { type: enum, values: [US, UK, EU, IN], example: "US" }
+      country: { type: string, example: "United States" }
+      segment: { type: enum, values: [mass_market, affluent, high_net_worth, ultra_hnw, smb, mid_corp, large_corp], example: "affluent" }
+      riskProfile: { type: enum, values: [low, medium, high, very_high], example: "low" }
+      onboardingDate: { type: date, example: "2024-01-15" }
+      kycStatus: { type: enum, values: [pending, verified, rejected, expired], example: "verified" }
+      amlStatus: { type: enum, values: [clear, flagged, investigated, sanctioned], example: "clear" }
+      creditScore: { type: int, example: 740, range: "300-850" }
+      annualIncome: { type: float, example: 125000.00 }
+      netWorth: { type: float, example: 450000.00 }
+      occupation: { type: string, example: "Software Engineer" }
+      educationLevel: { type: enum, values: [high_school, bachelors, masters, phd, postgraduate], example: "bachelors" }
+      maritalStatus: { type: enum, values: [single, married, divorced, widowed], example: "married" }
+      dependents: { type: int, example: 2 }
+      yearsAtResidence: { type: int, example: 5 }
+      yearsEmployed: { type: int, example: 8 }
+      taxIdUsEIN: { type: string, example: "12-3456789" }
+      taxIdUkUTR: { type: string, example: "12345-67890" }
+      taxIdEuVAT: { type: string, example: "DE123456789" }
+      taxIdInPAN: { type: string, example: "ABCDE1234F", description: "Indian Permanent Account Number (PAN)" }
+      taxIdInAadhaar: { type: string, example: "1234-5678-9012", description: "Indian Aadhaar number (12-digit unique ID)" }
+
+  Account:
+    description: A financial account held by a customer
+    parent_class: schema:BankAccount
+    attributes:
+      accountId: { type: string, required: true, example: "ACCT-US-001" }
+      accountType: { type: enum, values: [checking, savings, money_market, current, isa, cd, brokerage, custodial, trust, escrow], example: "checking" }
+      accountSubType: { type: string, example: "standard" }
+      currency: { type: enum, values: [USD, GBP, EUR, JPY, CHF, INR], example: "USD" }
+      balance: { type: float, example: 15250.75 }
+      status: { type: enum, values: [active, dormant, frozen, closed, pending_close], example: "active" }
+      openedDate: { type: date, example: "2024-01-15" }
+      closedDate: { type: date, nullable: true }
+      interestRate: { type: float, example: 0.001 }
+      overdraftLimit: { type: float, example: 500.00 }
+      iban: { type: string, example: "GB29NWBK60161331926819" }
+      bban: { type: string, example: "NWBK60161331926819" }
+      accountNumber: { type: string, example: "12345678", description: "Local account number; paired with IFSC for Indian account routing" }
+      sortCodeUk: { type: string, example: "60-00-01" }
+      routingNumberUs: { type: string, example: "021000021" }
+      ifscCode: { type: string, example: "SBIN0001234", description: "Indian Financial System Code (IFSC)" }
+      bic: { type: string, example: "CHASUS33" }
+      isJoint: { type: boolean, example: false }
+      isOffshore: { type: boolean, example: false }
+      averageBalance30d: { type: float, example: 14800.00 }
+      averageBalance90d: { type: float, example: 15200.00 }
+      transactionCount30d: { type: int, example: 45 }
+      totalDepositsYtd: { type: float, example: 45000.00 }
+      totalWithdrawalsYtd: { type: float, example: 42000.00 }
+      accountPurpose: { type: string, example: "primary_operating" }
+      linkedProductId: { type: string, example: "PROD-US-003" }
+
+  Product:
+    description: A financial product or service offered by a financial institution
+    parent_class: schema:Product
+    attributes:
+      productId: { type: string, required: true, example: "PROD-US-001" }
+      productName: { type: string, example: "Home Mortgage 30yr Fixed" }
+      category: { type: enum, values: [loan, mortgage, credit_card, investment, insurance, deposit, pension, annuity, trade_finance, treasury], example: "mortgage" }
+      subCategory: { type: string, example: "residential_mortgage" }
+      currency: { type: string, example: "USD" }
+      minAmount: { type: float, example: 10000.00 }
+      maxAmount: { type: float, example: 2000000.00 }
+      interestRateApr: { type: float, example: 6.5 }
+      feeStructure: { type: string, example: "no_origination_fee" }
+      jurisdiction: { type: enum, values: [US, UK, EU, IN], example: "US" }
+      isIslamic: { type: boolean, example: false }
+      targetSegment: { type: string, example: "retail" }
+      isDigitalOnly: { type: boolean, example: false }
+      termLengthMonths: { type: int, example: 360 }
+      renewableFlag: { type: boolean, example: false }
+      earlyRepaymentPenalty: { type: string, example: "none" }
+      introductoryRate: { type: float, example: 5.5 }
+      introPeriodMonths: { type: int, example: 6 }
+
+  Transaction:
+    description: A financial event involving movement of value
+    parent_class: schema:FinancialEvent
+    attributes:
+      transactionId: { type: string, required: true, example: "TXN-US-001" }
+      type: { type: enum, values: [payment, transfer, deposit, withdrawal, wire, ach, sepa, faster_payments, fednow, rtp, fx_spot, fx_forward, card_payment, crypto_settlement, upi, imps, neft, rtgs], example: "wire" }
+      paymentScheme: { type: string, example: "SWIFT / UPI / IMPS / NEFT / RTGS" }
+      amount: { type: float, example: 50000.00 }
+      currency: { type: string, example: "USD / INR" }
+      fxRate: { type: float, nullable: true, example: 1.25 }
+      timestamp: { type: datetime, example: "2025-03-15T14:30:00Z" }
+      status: { type: enum, values: [pending, completed, failed, reversed, on_hold, investigating], example: "completed" }
+      channel: { type: enum, values: [online_banking, mobile_app, branch, atm, api, swift, ach, cheque], example: "online_banking" }
+      reference: { type: string, example: "INV-2025-001" }
+      counterpartyName: { type: string, example: "Acme Corp Ltd" }
+      counterpartyBic: { type: string, example: "BOFAUS3N" }
+      purposeCode: { type: string, example: "SUPP" }
+      isCrossBorder: { type: boolean, example: true }
+      isRealTime: { type: boolean, example: false }
+      isCryptoSettlement: { type: boolean, example: false }
+      feeAmount: { type: float, example: 25.00 }
+      feeCurrency: { type: string, example: "USD" }
+      initiatorType: { type: enum, values: [customer, bank, system], example: "customer" }
+      reconciliationStatus: { type: enum, values: [settled, unsettled, failed, pending_match], example: "settled" }
+      settlementDate: { type: date, example: "2025-03-15" }
+      valueDate: { type: date, example: "2025-03-15" }
+      endToEndId: { type: string, example: "E2E-US-001" }
+      clearingSystemRef: { type: string, example: "SW20250315US001" }
+      sourceAccountId: { type: string, example: "ACCT-US-001" }
+
+  Regulation:
+    description: A regulatory framework applicable to banking operations
+    attributes:
+      regulationId: { type: string, required: true, example: "REG-US-001" }
+      name: { type: string, example: "Dodd-Frank Wall Street Reform Act" }
+      jurisdiction: { type: enum, values: [US, UK, EU, IN], example: "US" }
+      category: { type: enum, values: [prudential, conduct, data_protection, aml_ctf, payments, consumer_protection, competition, climate, cybersecurity], example: "prudential" }
+      subCategory: { type: string, example: "systemic_risk" }
+      yearIntroduced: { type: int, example: 2010 }
+      yearEffective: { type: int, example: 2010 }
+      isActive: { type: boolean, example: true }
+      enforcementBody: { type: string, example: "SEC / CFTC" }
+      description: { type: string, example: "Comprehensive financial reform legislation..." }
+      penaltyFramework: { type: string, example: "Up to $1M per day per violation" }
+      jurisdictionLevel: { type: enum, values: [federal, state, supra_national, national], example: "federal" }
+      applicableEntityTypes: { type: string, example: "G-SIBs, regional banks" }
+      reportingFrequency: { type: string, example: "quarterly" }
+      reportingThreshold: { type: string, example: "Assets > $10B" }
+
+  Risk:
+    description: A risk exposure that a financial institution must manage
+    attributes:
+      riskId: { type: string, required: true, example: "RISK-US-001" }
+      riskType: { type: enum, values: [credit, market, operational, liquidity, compliance, strategic, reputational, cyber, climate, model, concentration, sovereign], example: "credit" }
+      riskSubType: { type: string, example: "counterparty_credit" }
+      category: { type: enum, values: [financial, non_financial, emerging], example: "financial" }
+      severity: { type: enum, values: [low, medium, high, critical], example: "high" }
+      jurisdiction: { type: enum, values: [US, UK, EU, IN], example: "US" }
+      description: { type: string, example: "Corporate loan default risk in energy sector" }
+      regulatoryCapitalCharge: { type: float, example: 15000000.00 }
+      riskWeight: { type: float, example: 0.5 }
+      probabilityDefault: { type: float, example: 0.02 }
+      lossGivenDefault: { type: float, example: 0.45 }
+      exposureAtDefault: { type: float, example: 50000000.00 }
+      mitigationStrategy: { type: string, example: "diversification, hedging" }
+      riskOwner: { type: string, example: "Chief Risk Officer" }
+      lastReviewDate: { type: date, example: "2025-01-15" }
+      nextReviewDate: { type: date, example: "2025-07-15" }
+      residualSeverity: { type: enum, values: [low, medium, high, critical], example: "low" }
+
+  ESG_Metric:
+    description: Environmental, Social, Governance sustainability metrics
+    attributes:
+      esgId: { type: string, required: true, example: "ESG-US-001" }
+      category: { type: enum, values: [environmental, social, governance], example: "environmental" }
+      metricName: { type: string, example: "Scope 1 & 2 GHG Emissions" }
+      metricValue: { type: float, example: 125000.00 }
+      unit: { type: string, example: "tCO2e" }
+      year: { type: int, example: 2024 }
+      scope: { type: enum, values: [scope1, scope2, scope3], example: "scope1" }
+      reportingStandard: { type: enum, values: [GRI, SASB, TCFD, ISSB, CSRD_ESRS], example: "TCFD" }
+      assuranceLevel: { type: enum, values: [none, limited, reasonable], example: "limited" }
+      jurisdiction: { type: enum, values: [US, UK, EU, IN], example: "US" }
+      isMandatory: { type: boolean, example: false }
+      targetValue: { type: float, example: 85000.00 }
+      baselineYear: { type: int, example: 2022 }
+      metricType: { type: enum, values: [absolute, intensity, ratio, percentage, currency], example: "absolute" }
+      dataSource: { type: string, example: "utility bills, fuel cards" }
+      calculationMethodology: { type: string, example: "GHG Protocol" }
+      thirdPartyVerified: { type: boolean, example: true }
+
+  OpenBankingAPI:
+    description: API endpoint for open banking third-party access
+    attributes:
+      apiId: { type: string, required: true, example: "API-US-001" }
+      apiName: { type: string, example: "Account Information Service" }
+      standard: { type: enum, values: [PSD2, CMA, FDX, Berlin_Group, STET, UK_Open_Banking, India_Stack, Account_Aggregator], example: "FDX" }
+      jurisdiction: { type: enum, values: [US, UK, EU, IN], example: "US" }
+      endpointType: { type: enum, values: [account_info, payment_initiation, funds_confirmation, consent, customer_data], example: "account_info" }
+      version: { type: string, example: "6.0" }
+      isActive: { type: boolean, example: true }
+      throttlingLimit: { type: int, example: 1000 }
+      authProtocol: { type: enum, values: [OAuth2, OIDC, mTLS, OAuth2_mTLS], example: "OAuth2_mTLS" }
+      description: { type: string, example: "API for retrieving account balances and transactions" }
+
+  Party:
+    description: A natural person or legal entity in banking relationships
+    parent_class: schema:Person
+    attributes:
+      partyId: { type: string, required: true, example: "PARTY-US-001" }
+      partyType: { type: enum, values: [individual, organization], example: "individual" }
+      role: { type: enum, values: [account_holder, beneficiary, guarantor, borrower, joint_holder, authorized_user, trustee, nominee], example: "account_holder" }
+      firstName: { type: string, example: "John" }
+      lastName: { type: string, example: "Smith" }
+      organizationName: { type: string, example: "Acme Corporation" }
+      dateOfBirth: { type: date, example: "1985-04-12" }
+      nationality: { type: string, example: "US" }
+      countryOfResidence: { type: string, example: "United States" }
+      taxResidency: { type: string, example: "US" }
+      leiCode: { type: string, example: "5493000IBP32UQZ0KL24" }
+      isPoliticallyExposed: { type: boolean, example: false }
+
+  Jurisdiction:
+    description: Geographic or regulatory jurisdiction
+    attributes:
+      jurisdictionId: { type: string, required: true, example: "JUR-US" }
+      name: { type: string, example: "United States" }
+      code: { type: enum, values: [US, UK, EU, IN, DE, FR, ES, IT, NL, IE, CA], example: "US" }
+      region: { type: enum, values: [north_america, europe, asia_pacific, middle_east, africa], example: "north_america" }
+      currency: { type: enum, values: [USD, GBP, EUR, INR], example: "USD" }
+      regulatoryBody: { type: string, example: "Federal Reserve / OCC / FDIC / SEC / RBI" }
+      dataProtectionLaw: { type: string, example: "CCPA / GLBA / DPDP Act 2023" }
+      openBankingStandard: { type: string, example: "FDX / India Stack (AA, UPI)" }
+      realTimePaymentScheme: { type: string, example: "FedNow / RTP / UPI" }
+      centralBankRate: { type: float, example: 4.50 }
+      sovereignCreditRating: { type: string, example: "AA+" }
+      gdpTrillions: { type: float, example: 27.36 }
+      populationMillions: { type: int, example: 335 }
+
+  ModelRisk:
+    description: Risk from AI/ML and quantitative model use
+    parent_class: Risk
+    attributes:
+      modelId: { type: string, required: true, example: "MOD-US-001" }
+      modelName: { type: string, example: "Credit Risk Scoring Model v3" }
+      modelType: { type: enum, values: [regression, decision_tree, neural_network, llm, ensemble, nlp, time_series], example: "ensemble" }
+      modelUse: { type: enum, values: [credit_scoring, fraud_detection, aml_screening, pricing, stress_testing, chatbots, robo_advice, underwriting], example: "credit_scoring" }
+      validationStatus: { type: enum, values: [draft, in_validation, validated, challenged, retired], example: "validated" }
+      biasTested: { type: boolean, example: true }
+      explainabilityScore: { type: float, example: 0.85, range: "0-1" }
+      version: { type: string, example: "3.2.1" }
+      trainingDataSize: { type: int, example: 5000000 }
+      accuracyMetric: { type: string, example: "AUC-ROC 0.92" }
+      lastValidatedDate: { type: date, example: "2025-02-15" }
+      nextValidationDue: { type: date, example: "2026-02-15" }
+      modelOwner: { type: string, example: "Chief Data Officer" }
+      monitoringFrequency: { type: string, example: "monthly" }
+
+  DigitalAsset:
+    description: Cryptocurrencies, tokenized assets, and CBDCs
+    attributes:
+      assetId: { type: string, required: true, example: "DA-GLOBAL-001" }
+      assetName: { type: string, example: "Bitcoin" }
+      assetType: { type: enum, values: [cryptocurrency, stablecoin, tokenized_security, cbdc, nft, tokenized_deposit], example: "cryptocurrency" }
+      tokenStandard: { type: string, example: "ERC-20" }
+      blockchain: { type: string, example: "Ethereum" }
+      isCbdc: { type: boolean, example: false }
+      jurisdiction: { type: enum, values: [US, UK, EU, IN, global], example: "global" }
+      marketCap: { type: float, example: 1200000000000.00 }
+      volatilityScore: { type: float, example: 0.75, range: "0-1" }
+      circulatingSupply: { type: float, example: 19700000.00 }
+      maxSupply: { type: float, example: 21000000.00 }
+      dailyVolume: { type: float, example: 50000000000.00 }
+      allTimeHigh: { type: float, example: 73750.00 }
+      consensusMechanism: { type: string, example: "Proof of Work" }
+
+  Branch:
+    description: A physical or digital office location of a financial institution
+    parent_class: schema:LocalBusiness
+    attributes:
+      branchId: { type: string, required: true, example: "BR-US-001" }
+      branchName: { type: string, example: "Chase Manhattan HQ" }
+      institutionId: { type: string, example: "FI-US-001" }
+      branchType: { type: enum, values: [head_office, regional_branch, digital_office, international_branch, atm_only], example: "head_office" }
+      address: { type: string, example: "270 Park Avenue" }
+      city: { type: string, example: "New York" }
+      stateProvince: { type: string, example: "NY" }
+      postalCode: { type: string, example: "10017" }
+      country: { type: string, example: "United States" }
+      jurisdiction: { type: enum, values: [US, UK, EU, IN], example: "US" }
+      phoneNumber: { type: string, example: "+1-212-270-6000" }
+      bicCode: { type: string, example: "CHASUS33" }
+      openedDate: { type: date, example: "1799-01-01" }
+      isActive: { type: boolean, example: true }
+      servicesOffered: { type: string, example: "full_service_retail_corporate_investment" }
+      employeeCount: { type: int, example: 12000 }
+      mondayHours: { type: string, example: "09:00-17:00" }
+      tuesdayHours: { type: string, example: "09:00-17:00" }
+      wednesdayHours: { type: string, example: "09:00-17:00" }
+      thursdayHours: { type: string, example: "09:00-17:00" }
+      fridayHours: { type: string, example: "09:00-17:00" }
+      saturdayHours: { type: string, example: "closed" }
+      lunchtimeClosing: { type: string, example: "" }
+      lunchtimeOpening: { type: string, example: "" }
+
+  Card:
+    description: A payment card linked to an account
+    parent_class: schema:PaymentCard
+    attributes:
+      cardId: { type: string, required: true, example: "CARD-US-001" }
+      cardType: { type: enum, values: [credit, debit, prepaid, charge], example: "credit" }
+      cardNetwork: { type: enum, values: [Visa, Mastercard, Amex, Maestro, Diners, Discover, RuPay], example: "Visa" }
+      cardProductName: { type: string, example: "Chase Sapphire Reserve" }
+      institutionId: { type: string, example: "FI-US-001" }
+      accountId: { type: string, example: "ACCT-US-001" }
+      customerId: { type: string, example: "CUST-US-001" }
+      cardholderName: { type: string, example: "John Doe" }
+      expiryDate: { type: date, example: "2028-05-31" }
+      issuedDate: { type: date, example: "2023-05-15" }
+      status: { type: enum, values: [active, blocked, expired, cancelled, stolen, lost], example: "active" }
+      isContactless: { type: boolean, example: true }
+      isTokenized: { type: boolean, example: true }
+      isVirtual: { type: boolean, example: false }
+      creditLimit: { type: float, example: 50000.00 }
+      cashLimit: { type: float, example: 10000.00 }
+      cardProgram: { type: string, example: "premium_rewards" }
+      cardBrand: { type: string, example: "Visa" }
+      rewardsProgram: { type: string, example: "Ultimate_Rewards" }
+      annualFee: { type: float, example: 550.00 }
+      currency: { type: string, example: "USD" }
+
+  LoanAgreement:
+    description: A formal loan contract between lender and borrower
+    parent_class: schema:LoanOrCredit
+    attributes:
+      loanId: { type: string, required: true, example: "LN-US-001" }
+      loanType: { type: string, example: "mortgage_30yr_fixed" }
+      productId: { type: string, example: "PROD-US-001" }
+      institutionId: { type: string, example: "FI-US-001" }
+      customerId: { type: string, example: "CUST-US-001" }
+      principalAmount: { type: float, example: 450000.00 }
+      currency: { type: string, example: "USD" }
+      interestRateFixed: { type: float, example: 6.5 }
+      interestRateMargin: { type: float, example: 0 }
+      benchmarkRate: { type: string, example: "SOFR" }
+      originationDate: { type: date, example: "2024-01-15" }
+      maturityDate: { type: date, example: "2054-01-15" }
+      amortizationType: { type: enum, values: [fixed_rate, floating_rate, interest_only, balloon, sustainability_linked], example: "fixed_rate" }
+      loanTermMonths: { type: int, example: 360 }
+      repaymentFrequency: { type: enum, values: [monthly, quarterly, semi_annual, annual], example: "monthly" }
+      outstandingBalance: { type: float, example: 448125.00 }
+      status: { type: enum, values: [active, paid_off, defaulted, restructured, pending_disbursement], example: "active" }
+      loanPurpose: { type: string, example: "home_purchase" }
+      riskRating: { type: string, example: "A" }
+      covenants: { type: string, example: "covenant_lvt_below_80pct" }
+      isImpaired: { type: boolean, example: false }
+      nplFlag: { type: boolean, example: false }
+      restructuringFlag: { type: boolean, example: false }
+
+  Collateral:
+    description: An asset pledged to secure a loan
+    attributes:
+      collateralId: { type: string, required: true, example: "COLL-US-001" }
+      loanId: { type: string, example: "LN-US-001" }
+      collateralType: { type: enum, values: [real_estate_residential, real_estate_commercial, real_estate_industrial, cash_deposit, accounts_receivable, inventory_commodities, equipment, securities, infrastructure, guarantee], example: "real_estate_residential" }
+      description: { type: string, example: "123 Main St Anytown NY 12345" }
+      estimatedValue: { type: float, example: 550000.00 }
+      valuationDate: { type: date, example: "2024-01-10" }
+      valuationCurrency: { type: string, example: "USD" }
+      valuationMethod: { type: enum, values: [appraisal, automated_valuation, cash_value, aging_analysis, invoice_based, independent_engineer_report], example: "appraisal" }
+      isPerfected: { type: boolean, example: true }
+      lienPosition: { type: enum, values: [first, second, third], example: "first" }
+      location: { type: string, example: "123 Main St Anytown NY 12345" }
+      custodian: { type: string, example: "" }
+      insurancePolicyRef: { type: string, example: "HOM-INS-1001" }
+      revaluationFrequency: { type: enum, values: [monthly, quarterly, annual], example: "annual" }
+
+  Application:
+    description: A customer application for a financial product
+    attributes:
+      applicationId: { type: string, required: true, example: "APP-US-001" }
+      applicationType: { type: string, example: "mortgage" }
+      productId: { type: string, example: "PROD-US-001" }
+      customerId: { type: string, example: "CUST-US-001" }
+      institutionId: { type: string, example: "FI-US-001" }
+      submittedDate: { type: date, example: "2024-01-10" }
+      decisionDate: { type: date, example: "2024-01-14" }
+      decision: { type: enum, values: [approved, declined, pending, withdrawn, counter_offered], example: "approved" }
+      decisionReason: { type: string, example: "meets_underwriting_criteria" }
+      requestedAmount: { type: float, example: 460000.00 }
+      approvedAmount: { type: float, example: 450000.00 }
+      currency: { type: string, example: "USD" }
+      applicationChannel: { type: enum, values: [online_banking, mobile_app, branch, phone, broker], example: "online_banking" }
+      creditScoreAtApplication: { type: int, example: 740 }
+      incomeVerified: { type: boolean, example: true }
+      employmentVerified: { type: boolean, example: true }
+      isAutomatedDecision: { type: boolean, example: true }
+      documentsSubmitted: { type: int, example: 6 }
+      underwritingModelId: { type: string, example: "MOD-US-001" }
+      saleChannel: { type: string, example: "retail_direct" }
+
+  ComplianceAlert:
+    description: An alert from compliance monitoring systems
+    attributes:
+      alertId: { type: string, required: true, example: "CA-US-001" }
+      transactionId: { type: string, example: "TXN-US-004" }
+      alertType: { type: enum, values: [sanctions_screening, aml_structured, high_risk_jurisdiction, pep_screening, high_value_reporting, rapid_movement, cross_border_scrutiny, crypto_aml, failed_auth], example: "sanctions_screening" }
+      alertReason: { type: string, example: "Name matches OFAC SDN list" }
+      severity: { type: enum, values: [low, medium, high, critical], example: "high" }
+      status: { type: enum, values: [open, investigating, resolved, escalated, false_positive], example: "resolved" }
+      generatedDate: { type: datetime, example: "2025-03-13T08:15:00Z" }
+      reviewedDate: { type: datetime, nullable: true, example: "2025-03-13T10:30:00Z" }
+      reviewedBy: { type: string, example: "Jane Analyst" }
+      disposition: { type: string, example: "false_positive_name_mismatch" }
+      escalatedTo: { type: string, example: "" }
+      regulationId: { type: string, example: "REG-US-006" }
+      riskScore: { type: int, example: 85, range: "0-100" }
+      isFalsePositive: { type: boolean, example: true }
+      suspectedSanctionsBody: { type: string, example: "OFAC" }
+      suspectedCountry: { type: string, example: "IR" }
+
+  Fee:
+    description: A fee or charge applied by a financial institution
+    attributes:
+      feeId: { type: string, required: true, example: "FEE-US-001" }
+      feeType: { type: enum, values: [annual, monthly, interest, service, overdraft, late_payment, atm, origination, prepayment, maintenance], example: "annual" }
+      feeName: { type: string, example: "Chase Sapphire Reserve Annual Fee" }
+      institutionId: { type: string, example: "FI-US-001" }
+      productId: { type: string, example: "PROD-US-005", nullable: true }
+      accountId: { type: string, example: "", nullable: true }
+      transactionId: { type: string, example: "", nullable: true }
+      amount: { type: float, example: 550.00 }
+      currency: { type: string, example: "USD" }
+      frequency: { type: enum, values: [one_time, monthly, quarterly, annual, per_transaction, per_occurrence], example: "annual" }
+      billingPeriod: { type: string, example: "yearly" }
+      waiverConditions: { type: string, example: "waived_first_year_500_credit_offset" }
+      isRegulatory: { type: boolean, example: false }
+      isRefundable: { type: boolean, example: false }
+      taxDeductible: { type: boolean, example: false }
+      description: { type: string, example: "Annual fee for premium credit card" }
+
+  Communication:
+    description: A communication from institution to customer
+    attributes:
+      communicationId: { type: string, required: true, example: "COM-US-001" }
+      customerId: { type: string, example: "CUST-US-001" }
+      institutionId: { type: string, example: "FI-US-001" }
+      communicationType: { type: enum, values: [account_statement, terms_change, security_alert, regulatory_disclosure, marketing, fraud_alert, welcome_kit, privacy_notice], example: "account_statement" }
+      channel: { type: enum, values: [email, sms, push, letter, secure_message, in_app_notification], example: "email" }
+      sentDate: { type: date, example: "2025-04-01" }
+      receivedDate: { type: date, example: "2025-04-01" }
+      subject: { type: string, example: "Your Monthly Statement - March 2025" }
+      contentSummary: { type: string, example: "Monthly account statement for checking and savings" }
+      deliveryStatus: { type: enum, values: [delivered, bounced, pending, failed, opened], example: "delivered" }
+      isRegulatoryRequired: { type: boolean, example: true }
+      regulationId: { type: string, nullable: true, example: "REG-US-007" }
+      consentReference: { type: string, example: "CONS-001" }
+      attachmentsCount: { type: int, example: 2 }
+      sizeBytes: { type: int, example: 245000 }
+
+  Vendor:
+    description: A third-party service provider
+    parent_class: schema:Organization
+    attributes:
+      vendorId: { type: string, required: true, example: "VEN-US-001" }
+      vendorName: { type: string, example: "Fiserv" }
+      vendorType: { type: enum, values: [fintech, technology, cloud, consulting, credit_bureau, payments, analytics], example: "fintech" }
+      jurisdiction: { type: enum, values: [US, UK, EU, IN], example: "US" }
+      category: { type: string, example: "core_banking" }
+      servicesProvided: { type: string, example: "Core banking platform account processing ledger" }
+      contractStartDate: { type: date, example: "2023-01-01" }
+      contractEndDate: { type: date, example: "2028-12-31" }
+      contractValue: { type: float, example: 50000000.00 }
+      isCritical: { type: boolean, example: true }
+      criticalityRating: { type: enum, values: [low, medium, high, critical], example: "critical" }
+      cyberRiskRating: { type: enum, values: [low, medium, high, critical], example: "low" }
+      hasSubprocessor: { type: boolean, example: true }
+      dueDiligenceDate: { type: date, example: "2024-06-01" }
+      dueDiligenceStatus: { type: enum, values: [passed, conditional, failed, not_started], example: "passed" }
+      dataSharedCategories: { type: string, example: "customer_accounts_balances_transactions" }
+      bcpTested: { type: boolean, example: true }
+      soxRelevant: { type: boolean, example: true }
+
+  ExchangeRate:
+    description: An FX exchange rate quote
+    attributes:
+      rateId: { type: string, required: true, example: "FX-20250315-01" }
+      baseCurrency: { type: string, example: "USD" }
+      quoteCurrency: { type: string, example: "GBP" }
+      bidRate: { type: float, example: 0.7950 }
+      askRate: { type: float, example: 0.7955 }
+      midRate: { type: float, example: 0.79525 }
+      rateDate: { type: date, example: "2025-03-15" }
+      rateTimestamp: { type: datetime, example: "2025-03-15T12:00:00Z" }
+      source: { type: string, example: "ECB" }
+      bankInstitutionId: { type: string, example: "", nullable: true }
+      businessHourFlag: { type: boolean, example: true }
+      forwardPoints1m: { type: float, example: 0.0015 }
+      forwardPoints3m: { type: float, example: 0.0042 }
+      forwardPoints6m: { type: float, example: 0.0085 }
+      forwardPoints1y: { type: float, example: 0.0085 }
+
+  Employee:
+    description: An employee of a financial institution
+    parent_class: schema:Person
+    attributes:
+      employeeId: { type: string, required: true, example: "EMP-US-001" }
+      firstName: { type: string, example: "Jane" }
+      lastName: { type: string, example: "Relationship" }
+      institutionId: { type: string, example: "FI-US-001" }
+      department: { type: string, example: "Retail Banking" }
+      jobTitle: { type: string, example: "Relationship Manager" }
+      employmentType: { type: enum, values: [full_time, part_time, contractor, intern], example: "full_time" }
+      startDate: { type: date, example: "2020-03-01" }
+      isActive: { type: boolean, example: true }
+      branchId: { type: string, example: "BR-US-001" }
+      reportingManager: { type: string, example: "EMP-US-010" }
+      professionalCertifications: { type: string, example: "CFA, FRM" }
+      riskTradingApprovalLevel: { type: enum, values: [none, limited, full], example: "limited" }
+
+# ============================================================
+# EDGES (28 relationship types)
+# ============================================================
+edges:
+  owns:
+    description: Links Customer to Account they hold
+    source: Customer; target: Account; source_field: customerId; target_field: accountId
+    attributes:
+      relationshipType: { type: enum, values: [primary_owner, joint_owner, beneficiary, trustee], example: "primary_owner" }
+      ownershipPercentage: { type: float, range: "0-100", example: 100.0 }
+      sinceDate: { type: date, example: "2024-01-15" }
+
+  hasAccount:
+    description: Links Financial Institution to Account it services
+    source: FinancialInstitution; target: Account; source_field: institutionId; target_field: accountId
+    attributes:
+      branchCode: { type: string, example: "BR-US-001" }
+      relationshipManager: { type: string, example: "John Relationship" }
+
+  compliesWith: { source: FinancialInstitution; target: Regulation; source_field: institutionId; target_field: regulationId }
+  appliesTo: { source: Regulation; target: FinancialInstitution; source_field: regulationId; target_field: institutionId; inverse_of: compliesWith }
+  governs: { source: Regulation; target: Transaction; source_field: regulationId; target_field: transactionId }
+  originatesFrom: { source: Transaction; target: Account; source_field: transactionId; target_field: accountId }
+  benefits: { source: Product; target: Customer; source_field: productId; target_field: customerId }
+  classifiedAs: { source: Risk; target: Transaction; source_field: riskId; target_field: transactionId }
+  registeredIn: { source: FinancialInstitution; target: Jurisdiction; source_field: institutionId; target_field: jurisdictionId }
+  locatedIn: { source: Customer; target: Jurisdiction; source_field: customerId; target_field: jurisdictionId }
+  hasProduct: { source: FinancialInstitution; target: Product; source_field: institutionId; target_field: productId }
+  subjectTo: { source: Risk; target: Regulation; source_field: riskId; target_field: regulationId }
+  reports: { source: FinancialInstitution; target: ESG_Metric; source_field: institutionId; target_field: esgId; attributes: { reportingYear: int, verified: boolean } }
+  involvesParty: { source: Transaction; target: Party; source_field: transactionId; target_field: partyId; attributes: { partyRole: enum } }
+  tradesDigitalAsset: { source: FinancialInstitution; target: DigitalAsset; source_field: institutionId; target_field: assetId }
+  exposesAPI: { source: FinancialInstitution; target: OpenBankingAPI; source_field: institutionId; target_field: apiId }
+  hasDigitalAsset: { source: Customer; target: DigitalAsset; source_field: customerId; target_field: assetId }
+  operates: { source: FinancialInstitution; target: Branch; source_field: institutionId; target_field: branchId }
+  employs: { source: FinancialInstitution; target: Employee; source_field: institutionId; target_field: employeeId }
+  issuedBy: { source: Card; target: FinancialInstitution; source_field: institutionId; target_field: institutionId }
+  linkedTo: { source: Card; target: Account; source_field: accountId; target_field: accountId }
+  securedBy: { source: LoanAgreement; target: Collateral; source_field: loanId; target_field: loanId }
+  appliedBy: { source: Application; target: Customer; source_field: customerId; target_field: customerId }
+  appliesFor: { source: Application; target: Product; source_field: productId; target_field: productId }
+  generated: { source: ComplianceAlert; target: Transaction; source_field: transactionId; target_field: transactionId }
+  triggers: { source: ComplianceAlert; target: Regulation; source_field: regulationId; target_field: regulationId }
+  charges: { source: Fee; target: Account; source_field: accountId; target_field: accountId; attributes: { appliedToTransactionId: string } }
+  sentTo: { source: Communication; target: Customer; source_field: customerId; target_field: customerId }
+  providesRate: { source: FinancialInstitution; target: ExchangeRate; source_field: institutionId; target_field: bankInstitutionId }
+  engages: { source: FinancialInstitution; target: Vendor; source_field: institutionId; target_field: vendorId }
+
+# ============================================================
+# GraphRAG Configuration
+# ============================================================
+graphrag:
+  node_types: [FinancialInstitution, Customer, Account, Product, Transaction, Regulation, Risk, ESG_Metric, OpenBankingAPI, Party, Jurisdiction, DigitalAsset, ModelRisk, Branch, Card, LoanAgreement, Collateral, Application, ComplianceAlert, Fee, Communication, Vendor, ExchangeRate, Employee]
+  edge_types: [owns, hasAccount, appliesTo, governs, originatesFrom, benefits, classifiedAs, registeredIn, locatedIn, hasProduct, compliesWith, subjectTo, reports, involvesParty, tradesDigitalAsset, exposesAPI, hasDigitalAsset, operates, employs, issuedBy, linkedTo, securedBy, appliedBy, appliesFor, generated, triggers, charges, sentTo, providesRate, engages]
+  default_embedding_fields: [name, description, type, category, jurisdiction, riskType, metricName, alertType, feeType, communicationType, vendorName]
+  community_detection:
+    algorithm: leiden
+    weight_attribute: null
+  temporal_fields: [timestamp, year, effectiveDate, openedDate, onboardingDate, originationDate, maturityDate, submittedDate, decisionDate, generatedDate, sentDate, startDate]
+  geo_fields: [jurisdiction, country, countryOfResidence, city, stateProvince, nationality]

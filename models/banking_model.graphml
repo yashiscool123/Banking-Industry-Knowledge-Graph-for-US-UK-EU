@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns
+         http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d_label" for="node" attr.name="label" attr.type="string"/>
+  <key id="d_type" for="node" attr.name="type" attr.type="string"/>
+  <key id="d_jurisdiction" for="node" attr.name="jurisdiction" attr.type="string"/>
+  <key id="e_label" for="edge" attr.name="label" attr.type="string"/>
+  <graph id="BankingGraph" edgedefault="directed">
+
+    <!-- NODES -->
+    <node id="FI-US-001">
+      <data key="d_label">JPMorgan Chase</data>
+      <data key="d_type">FinancialInstitution</data>
+      <data key="d_jurisdiction">US</data>
+    </node>
+    <node id="FI-US-002">
+      <data key="d_label">Bank of America</data>
+      <data key="d_type">FinancialInstitution</data>
+      <data key="d_jurisdiction">US</data>
+    </node>
+    <node id="FI-UK-001">
+      <data key="d_label">HSBC Holdings</data>
+      <data key="d_type">FinancialInstitution</data>
+      <data key="d_jurisdiction">UK</data>
+    </node>
+    <node id="FI-UK-002">
+      <data key="d_label">Barclays</data>
+      <data key="d_type">FinancialInstitution</data>
+      <data key="d_jurisdiction">UK</data>
+    </node>
+    <node id="FI-EU-001">
+      <data key="d_label">Deutsche Bank</data>
+      <data key="d_type">FinancialInstitution</data>
+      <data key="d_jurisdiction">EU</data>
+    </node>
+    <node id="FI-EU-002">
+      <data key="d_label">BNP Paribas</data>
+      <data key="d_type">FinancialInstitution</data>
+      <data key="d_jurisdiction">EU</data>
+    </node>
+    <node id="FI-US-003">
+      <data key="d_label">Chime (Neobank)</data>
+      <data key="d_type">FinancialInstitution</data>
+      <data key="d_jurisdiction">US</data>
+    </node>
+    <node id="FI-UK-003">
+      <data key="d_label">Monzo (Neobank)</data>
+      <data key="d_type">FinancialInstitution</data>
+      <data key="d_jurisdiction">UK</data>
+    </node>
+    <node id="FI-EU-003">
+      <data key="d_label">N26 (Neobank)</data>
+      <data key="d_type">FinancialInstitution</data>
+      <data key="d_jurisdiction">EU</data>
+    </node>
+
+    <node id="JUR-US">
+      <data key="d_label">United States</data>
+      <data key="d_type">Jurisdiction</data>
+      <data key="d_jurisdiction">US</data>
+    </node>
+    <node id="JUR-UK">
+      <data key="d_label">United Kingdom</data>
+      <data key="d_type">Jurisdiction</data>
+      <data key="d_jurisdiction">UK</data>
+    </node>
+    <node id="JUR-EU">
+      <data key="d_label">European Union</data>
+      <data key="d_type">Jurisdiction</data>
+      <data key="d_jurisdiction">EU</data>
+    </node>
+
+    <node id="REG-US-001">
+      <data key="d_label">Dodd-Frank Act</data>
+      <data key="d_type">Regulation</data>
+      <data key="d_jurisdiction">US</data>
+    </node>
+    <node id="REG-US-002">
+      <data key="d_label">Basel III Endgame</data>
+      <data key="d_type">Regulation</data>
+      <data key="d_jurisdiction">US</data>
+    </node>
+    <node id="REG-US-003">
+      <data key="d_label">CCPA</data>
+      <data key="d_type">Regulation</data>
+      <data key="d_jurisdiction">US</data>
+    </node>
+    <node id="REG-US-004">
+      <data key="d_label">FedNow</data>
+      <data key="d_type">Regulation</data>
+      <data key="d_jurisdiction">US</data>
+    </node>
+    <node id="REG-UK-001">
+      <data key="d_label">UK Open Banking</data>
+      <data key="d_type">Regulation</data>
+      <data key="d_jurisdiction">UK</data>
+    </node>
+    <node id="REG-UK-002">
+      <data key="d_label">PSD2 (UK)</data>
+      <data key="d_type">Regulation</data>
+      <data key="d_jurisdiction">UK</data>
+    </node>
+    <node id="REG-UK-003">
+      <data key="d_label">UK Consumer Duty</data>
+      <data key="d_type">Regulation</data>
+      <data key="d_jurisdiction">UK</data>
+    </node>
+    <node id="REG-EU-001">
+      <data key="d_label">PSD2 (EU)</data>
+      <data key="d_type">Regulation</data>
+      <data key="d_jurisdiction">EU</data>
+    </node>
+    <node id="REG-EU-002">
+      <data key="d_label">GDPR</data>
+      <data key="d_type">Regulation</data>
+      <data key="d_jurisdiction">EU</data>
+    </node>
+    <node id="REG-EU-003">
+      <data key="d_label">CSRD / ESRS</data>
+      <data key="d_type">Regulation</data>
+      <data key="d_jurisdiction">EU</data>
+    </node>
+    <node id="REG-EU-004">
+      <data key="d_label">MiCA</data>
+      <data key="d_type">Regulation</data>
+      <data key="d_jurisdiction">EU</data>
+    </node>
+
+    <!-- EDGES -->
+    <edge id="e1" source="FI-US-001" target="JUR-US">
+      <data key="e_label">registeredIn</data>
+    </edge>
+    <edge id="e2" source="FI-US-002" target="JUR-US">
+      <data key="e_label">registeredIn</data>
+    </edge>
+    <edge id="e3" source="FI-UK-001" target="JUR-UK">
+      <data key="e_label">registeredIn</data>
+    </edge>
+    <edge id="e4" source="FI-UK-002" target="JUR-UK">
+      <data key="e_label">registeredIn</data>
+    </edge>
+    <edge id="e5" source="FI-EU-001" target="JUR-EU">
+      <data key="e_label">registeredIn</data>
+    </edge>
+    <edge id="e6" source="FI-EU-002" target="JUR-EU">
+      <data key="e_label">registeredIn</data>
+    </edge>
+    <edge id="e7" source="FI-US-003" target="JUR-US">
+      <data key="e_label">registeredIn</data>
+    </edge>
+    <edge id="e8" source="FI-UK-003" target="JUR-UK">
+      <data key="e_label">registeredIn</data>
+    </edge>
+    <edge id="e9" source="FI-EU-003" target="JUR-EU">
+      <data key="e_label">registeredIn</data>
+    </edge>
+
+    <edge id="e10" source="REG-US-001" target="FI-US-001">
+      <data key="e_label">appliesTo</data>
+    </edge>
+    <edge id="e11" source="REG-US-001" target="FI-US-002">
+      <data key="e_label">appliesTo</data>
+    </edge>
+    <edge id="e12" source="REG-US-002" target="FI-US-001">
+      <data key="e_label">appliesTo</data>
+    </edge>
+    <edge id="e13" source="REG-UK-001" target="FI-UK-001">
+      <data key="e_label">appliesTo</data>
+    </edge>
+    <edge id="e14" source="REG-UK-002" target="FI-UK-002">
+      <data key="e_label">appliesTo</data>
+    </edge>
+    <edge id="e15" source="REG-EU-001" target="FI-EU-001">
+      <data key="e_label">appliesTo</data>
+    </edge>
+    <edge id="e16" source="REG-EU-002" target="FI-EU-001">
+      <data key="e_label">appliesTo</data>
+    </edge>
+    <edge id="e17" source="REG-EU-002" target="FI-EU-002">
+      <data key="e_label">appliesTo</data>
+    </edge>
+    <edge id="e18" source="REG-EU-003" target="FI-EU-002">
+      <data key="e_label">appliesTo</data>
+    </edge>
+    <edge id="e19" source="REG-US-001" target="FI-US-003">
+      <data key="e_label">appliesTo</data>
+    </edge>
+    <edge id="e20" source="REG-UK-003" target="FI-UK-003">
+      <data key="e_label">appliesTo</data>
+    </edge>
+    <edge id="e21" source="REG-EU-001" target="FI-EU-003">
+      <data key="e_label">appliesTo</data>
+    </edge>
+    <edge id="e22" source="REG-EU-002" target="FI-EU-003">
+      <data key="e_label">appliesTo</data>
+    </edge>
+
+  </graph>
+</graphml>

@@ -1,0 +1,23 @@
+productId,productName,category,subCategory,currency,minAmount,maxAmount,interestRateApr,feeStructure,jurisdiction,isIslamic,targetSegment,isDigitalOnly,termLengthMonths,renewableFlag,earlyRepaymentPenalty,introductoryRate,introPeriodMonths
+PROD-US-001,Home Mortgage 30yr Fixed,mortgage,residential_mortgage,USD,10000,2000000,6.5,no_origination_fee,US,false,retail,false,360,false,none,5.5,6
+PROD-US-002,Business Line of Credit,loan,business_loan,USD,50000,10000000,8.25,annual_fee_waived_first_year,US,false,smb,false,60,true,2pct_prepayment,7.5,3
+PROD-US-003,Chime Spending Account,deposit,checking,USD,0,0,0.001,no_fee,US,false,retail,true,0,false,none,,
+PROD-US-004,Goldman Sachs Marcus HYSA,savings,high_yield_savings,USD,0,0,0.045,no_fee,US,false,retail,true,0,false,none,,
+PROD-US-005,Chase Sapphire Reserve,credit_card,premium_rewards,USD,0,50000,0.28,550_annual_fee,US,false,affluent,false,0,false,none,,
+PROD-UK-001,HSBC Premier Current Account,deposit,current,GBP,0,0,0.002,monthly_fee_waived_balance_above_5k,UK,false,affluent,false,0,false,none,,
+PROD-UK-002,Barclays Help to Buy ISA,deposit,cash_isa,GBP,1,200000,0.05,no_fee,UK,false,retail,false,0,false,none,,
+PROD-UK-003,Monzo Flex Credit,credit_card,buy_now_pay_later,GBP,0,20000,0.25,no_fee,UK,false,retail,true,0,false,none,,
+PROD-UK-004,Lloyds Business Loan,loan,business_loan,GBP,25000,5000000,6.75,arrangement_fee_1pct,UK,false,smb,false,60,false,3mths_interest,,
+PROD-EU-001,Deutsche Bank ESG Mortgage,mortgage,green_mortgage,EUR,50000,1500000,3.5,reduced_fee_green_certified,EU,false,retail,false,180,false,none,,
+PROD-EU-002,BNP Paribas Sustainable Fund,investment,esg_fund,EUR,1000,0,7.2,management_fee_0.75pct,EU,false,affluent,false,0,true,none,,
+PROD-EU-003,N26 Metal Account,deposit,premium_current,EUR,0,0,0.005,16.90_monthly,EU,false,affluent,true,0,false,none,,
+PROD-EU-004,Santander Trade Finance,trade_finance,import_export,USD,100000,10000000,5.5,transaction_based,EU,false,corporate,false,12,true,none,,
+PROD-US-006,JPMorgan AI Advisory,investment,robo_advisor,USD,5000,0,6.8,advisory_fee_0.30pct,US,false,affluent,true,0,false,none,,
+PROD-EU-005,ING Green Loan,loan,sustainability_linked,EUR,100000,50000000,4.2,sustainability_kpi_based,EU,false,corporate,false,60,false,none,3.8,12
+PROD-IN-001,SBI Savings Premium Account,deposit,savings,INR,0,0,0.045,no_fee,IN,false,affluent,false,0,false,none,,
+PROD-IN-002,HDFC Regular Current Account,deposit,current,INR,0,0,0.002,monthly_avg_balance_10000,IN,false,mass_market,false,0,false,none,,
+PROD-IN-003,SBI Business Loan,loan,business_loan,INR,100000,50000000,10.5,processing_fee_1pct,IN,false,smb,false,60,false,2pct_prepayment,,
+PROD-IN-004,Axis Export Finance,trade_finance,export_credit,USD,50000,2000000,7.5,transaction_based,IN,false,corporate,false,12,true,none,,
+PROD-IN-005,ICICI Platinum Credit Card,credit_card,premium_rewards,INR,0,500000,0.36,5000_annual_fee_waived_first_year,IN,false,affluent,false,0,false,none,,
+PROD-IN-006,Razorpay Payment Gateway,deposit,merchant_payments,INR,0,0,0.02,2pct_per_transaction,IN,false,smb,true,0,false,none,,
+PROD-IN-007,Paytm UPI Wallet,deposit,digital_wallet,INR,0,50000,0.0,no_fee,IN,false,mass_market,true,0,false,none,,

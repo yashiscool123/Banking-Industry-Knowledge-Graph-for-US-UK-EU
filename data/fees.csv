@@ -1,0 +1,33 @@
+feeId,feeType,feeName,institutionId,productId,accountId,transactionId,amount,currency,frequency,billingPeriod,waiverConditions,isRegulatory,isRefundable,taxDeductible,description
+FEE-US-001,annual,Chase Sapphire Reserve Annual Fee,FI-US-001,PROD-US-005,,,550,USD,annual,yearly,waived_first_year_500_credit_offset,false,false,false,Annual fee for premium credit card
+FEE-US-002,monthly,Chime Monthly Maintenance,FI-US-003,,,,0,USD,monthly,monthly,no_monthly_fees,false,false,false,No monthly maintenance fee
+FEE-US-003,interest,SOFR + 2.25% Spread,FI-US-002,PROD-US-002,LN-US-004,,18750,USD,quarterly,quarterly,prime_rate_floor,false,true,true,Interest payment on business line of credit
+FEE-US-004,interest,6.5% Fixed Rate,FI-US-001,PROD-US-001,LN-US-001,,2437.50,USD,monthly,monthly,auto_debit_discount_0_25pct,false,true,true,Monthly mortgage payment
+FEE-US-005,service,ACH Transfer Fee,FI-US-001,,ACCT-US-001,,0,USD,per_transaction,per_use,first_10_free,false,false,false,Outbound ACH transfer
+FEE-US-006,service,Wire Transfer Fee Domestic,FI-US-001,,ACCT-US-004,TXN-US-001,25,USD,per_transaction,per_use,premier_customers_free,false,false,false,Outbound domestic wire fee
+FEE-US-007,service,Wire Transfer Fee International,FI-US-001,,ACCT-US-004,TXN-US-004,40,USD,per_transaction,per_use,premier_waived,false,false,false,International wire transfer fee
+FEE-US-008,overdraft,Overdraft Fee,FI-US-001,,ACCT-US-001,,35,USD,per_occurrence,per_use,first_4_waived_per_year,true,false,false,Standard overdraft fee
+FEE-US-009,late_payment,Card Late Payment Fee,FI-US-001,PROD-US-005,,,40,USD,per_occurrence,per_use,waived_first_late,true,false,false,Credit card late payment
+FEE-US-010,atm,Out-of-Network ATM Fee,FI-US-003,,,,3,USD,per_transaction,per_use,55k_atm_network_free,false,false,false,Out-of-network ATM withdrawal fee
+FEE-UK-001,monthly,HSBC Premier Account Fee,FI-UK-001,PROD-UK-001,,,0,GBP,monthly,monthly,waived_with_minimum_balance_2000,false,false,false,Monthly account maintenance
+FEE-UK-002,interest,4.5% Fixed First 2 Years,FI-UK-001,,LN-UK-001,,937.50,GBP,monthly,monthly,,false,true,true,Monthly mortgage payment
+FEE-UK-003,service,CHAPS Fee,FI-UK-001,,ACCT-UK-001,,25,GBP,per_transaction,per_use,online_banking_rebate,false,false,false,CHAPS same-day transfer fee
+FEE-UK-004,service,Faster Payment Fee,FI-UK-001,,ACCT-UK-001,,0,GBP,per_transaction,per_use,unlimited_free,false,false,false,Faster Payments fee
+FEE-UK-005,annual,Barclaycard Platinum Fee,FI-UK-002,PROD-UK-002,,,25,GBP,annual,yearly,waived_first_year,false,false,false,Annual fee
+FEE-UK-006,interest,6.75% Floating Rate,FI-UK-004,,LN-UK-003,,843.75,GBP,monthly,monthly,early_repayment_no_penalty,false,true,true,Business loan monthly interest
+FEE-EU-001,monthly,N26 Metal Account Fee,FI-EU-003,PROD-EU-003,,,16.90,EUR,monthly,monthly,,false,false,false,Premium digital account fee
+FEE-EU-002,interest,3.5% Green Mortgage Rate,FI-EU-001,,LN-EU-001,,1020.83,EUR,monthly,monthly,green_certification_discount_0_25pct,false,true,true,Green mortgage monthly interest
+FEE-EU-003,service,SEPA Instant Fee,FI-EU-001,,ACCT-EU-003,,0.50,EUR,per_transaction,per_use,first_20_free,false,false,false,SEPA Instant payment fee
+FEE-EU-004,service,SEPA Credit Transfer Fee,FI-EU-001,,ACCT-EU-004,TXN-EU-002,1.00,EUR,per_transaction,per_use,corporate_plan_free,false,false,false,SEPA credit transfer fee
+FEE-EU-005,service,SWIFT International Fee,FI-EU-001,,ACCT-EU-004,TXN-EU-003,35,EUR,per_transaction,per_use,business_flat_fee_plan,false,false,false,International SWIFT fee
+FEE-EU-006,annual,Deutsche Bank Mastercard Platinum Fee,FI-EU-001,PROD-EU-001,,,59,EUR,annual,yearly,,false,false,false,Platinum credit card annual fee
+FEE-EU-007,interest,4.2% Sustainability-Linked Rate,FI-EU-005,,LN-EU-003,,50400,EUR,quarterly,quarterly,kpi_achievement_margin_reduction_0_25pct,false,true,true,Sustainability-linked loan interest
+FEE-IN-001,service,UPI Transaction Fee,FI-IN-006,,,,0,INR,per_transaction,per_use,no_charge_for_upi,false,false,false,UPI payment processing fee (zero for customer)
+FEE-IN-002,interest,10.5% MCLR+2.5% Floating Rate,FI-IN-001,,LN-IN-001,,568750,INR,quarterly,quarterly,mclr_plus_spread,false,true,true,Business loan quarterly interest
+FEE-IN-003,service,NEFT Transfer Fee,FI-IN-001,,ACCT-IN-002,TXN-IN-002,2.50,INR,per_transaction,per_use,first_5_free_monthly,false,false,false,NEFT transaction fee
+FEE-IN-004,service,RTGS Transfer Fee,FI-IN-001,,ACCT-IN-003,TXN-IN-003,15,INR,per_transaction,per_use,premium_customers_free,false,false,false,RTGS transaction fee
+FEE-IN-005,service,IMPS Transfer Fee,FI-IN-001,,ACCT-IN-001,TXN-IN-004,1,INR,per_transaction,per_use,no_fee_for_up_to_5000,false,false,false,IMPS transfer fee
+FEE-IN-006,service,SWIFT Outward Fee,FI-IN-001,,ACCT-IN-004,TXN-IN-006,12,INR,per_transaction,per_use,export_accounts_waived,false,false,false,International wire fee
+FEE-IN-007,annual,ICICI Platinum Credit Card Fee,FI-IN-003,PROD-IN-005,,,2500,INR,annual,yearly,waived_first_year,false,false,false,Annual fee for platinum credit card
+FEE-IN-008,interest,8.75% Home Loan Fixed Rate,FI-IN-001,,LN-IN-003,,36458,INR,monthly,monthly,govt_employees_discount_0_25pct,false,true,true,Home loan monthly interest
+FEE-IN-009,atm,Other Bank ATM Fee,FI-IN-001,,ACCT-IN-001,,20,INR,per_transaction,per_use,first_5_free_per_month,true,false,false,Other bank ATM withdrawal fee

@@ -1,0 +1,20 @@
+esgId,category,metricName,metricValue,unit,year,scope,reportingStandard,assuranceLevel,jurisdiction,isMandatory,targetValue,baselineYear
+ESG-US-001,environmental,Scope 1 & 2 GHG Emissions,125000,tCO2e,2024,scope1,TCFD,limited,US,false,85000,2022
+ESG-US-002,environmental,Scope 3 Financed Emissions,45000000,tCO2e,2024,scope3,PCAF,limited,US,false,32000000,2022
+ESG-US-003,social,Financial Inclusion Score,78,percent,2024,0,SASB,none,US,false,85,2022
+ESG-US-004,governance,Board Gender Diversity,42,percent_female,2024,0,GRI,reasonable,US,false,50,2022
+ESG-US-005,environmental,Green Bond Issuance,5000000000,USD,2024,0,ICMA,reasonable,US,false,10000000000,2023
+ESG-UK-001,environmental,Scope 1 & 2 GHG Emissions,85000,tCO2e,2024,scope1,TCFD,limited,UK,false,55000,2021
+ESG-UK-002,social,Affordable Housing Lending,2500000000,GBP,2024,0,UK_STANDARD,limited,UK,false,3500000000,2022
+ESG-UK-003,governance,Climate Risk Integration Score,85,percent,2024,0,TCFD,reasonable,UK,false,95,0
+ESG-EU-001,environmental,Scope 1 & 2 GHG Emissions,95000,tCO2e,2024,scope1,CSRD_ESRS,reasonable,EU,true,60000,2020
+ESG-EU-002,environmental,Green Asset Ratio,32,percent,2024,0,CSRD_ESRS,reasonable,EU,true,50,2025
+ESG-EU-003,social,Gender Pay Gap,8,percent,2024,0,CSRD_ESRS,limited,EU,true,5,0
+ESG-EU-004,governance,Sustainability-Linked Loan Portfolio,15000000000,EUR,2024,0,CSRD_ESRS,limited,EU,true,25000000000,2025
+ESG-EU-005,environmental,EU Taxonomy Alignment Revenue,28,percent,2024,0,EU_TAXONOMY,reasonable,EU,true,45,2025
+ESG-US-006,governance,Climate Scenario Analysis Coverage,90,percent,2024,0,FRB,none,US,false,100,2023
+ESG-IN-001,environmental,Scope 1 & 2 GHG Emissions,220000,tCO2e,2024,scope1,BRSR,limited,IN,true,150000,2022
+ESG-IN-002,environmental,Green Credit Portfolio,50000000000,INR,2024,0,RBI_GUIDELINES,limited,IN,true,100000000000,0
+ESG-IN-003,social,Rural Banking Outreach,450000,accounts,2024,0,BRSR,none,IN,false,500000,2022
+ESG-IN-004,governance,PMJDY Account Penetration,85,percent,2024,0,GOVERNMENT,none,IN,false,95,0
+ESG-IN-005,governance,Financial Literacy Index,62,percent,2024,0,BRSR,none,IN,false,75,2021

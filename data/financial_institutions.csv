@@ -1,0 +1,30 @@
+institutionId,name,institutionType,jurisdiction,country,regulator,totalAssets,foundedYear,digitalOnly,swiftBic,leiCode,abaRouting,sortCode,euBankId,creditRating_moody,creditRating_sp,cet1Ratio,totalCapitalRatio,leverageRatio,lcrPercent,nsfrPercent,employeeCount,headquartersCity,website
+FI-US-001,JPMorgan Chase,bank,US,United States,"Federal Reserve / OCC / FDIC",3874.0,1799,false,CHASUS33,7H6GL4QY2SXJ6L6K9H72,021000021,,,Aa2,AA-,13.5,15.2,5.8,128,115,293000,New York,www.jpmorganchase.com
+FI-US-002,Bank of America,bank,US,United States,"Federal Reserve / OCC / FDIC",3180.0,1904,false,BOFAUS3N,5493000IBP32UQZ0KL24,026009593,,,A1,A+,11.8,14.1,5.4,124,112,213000,Charlotte,www.bankofamerica.com
+FI-UK-001,HSBC Holdings,bank,UK,United Kingdom,"PRA / FCA",3040.0,1865,false,HSBCGB2L,MP6I2E3VX7J5L1K9N83,,"60-00-01",,A2,A,14.2,16.8,5.2,135,118,221000,London,www.hsbc.com
+FI-UK-002,Barclays,bank,UK,United Kingdom,"PRA / FCA",1890.0,1690,false,BARCGB22,2138002R5V5G5Z5G5Z55,,"20-00-00",,Baa2,BBB+,13.1,15.5,4.8,131,110,83000,London,www.barclays.com
+FI-EU-001,Deutsche Bank,bank,EU,Germany,"ECB / BaFin",1450.0,1870,false,DEUTDEFF,7LTWFZYIC4Y5J6K9H72A,,,DE12345678,Baa3,BBB-,14.5,17.2,5.0,140,116,90000,Frankfurt,www.db.com
+FI-EU-002,BNP Paribas,bank,EU,France,"ECB / ACPR",2900.0,1848,false,BNPAFRPP,R0MUWSFPU8MPRO8K5P82,,,FR12345678,Aa3,A+,12.5,15.8,4.5,127,114,190000,Paris,www.bnpparibas.com
+FI-US-003,Chime,neo_bank,US,United States,"FDIC / CFPB",0.5,2013,true,,,,,,,,,,,,,250,San Francisco,www.chime.com
+FI-UK-003,Monzo,neo_bank,UK,United Kingdom,"FCA",0.3,2015,true,MONZGB2L,,,,,,,,,,,,,200,London,www.monzo.com
+FI-EU-003,N26,neo_bank,EU,Germany,"BaFin",0.4,2013,true,NTSBDEB1,,,,,,,,,,,,,180,Berlin,www.n26.com
+FI-US-004,Wells Fargo,bank,US,United States,"Federal Reserve / OCC / FDIC",1930.0,1852,false,WFBIUS6S,2S5P6L7K8H9J0L1K2J3H,121000248,,,A1,A+,10.8,13.2,5.6,120,110,238000,San Francisco,www.wellsfargo.com
+FI-US-005,Goldman Sachs,bank,US,United States,"Federal Reserve / SEC",1640.0,1869,false,GSCMUS33,7H6GL4QY2SXJ6L6K9H73,021000238,,,A2,A,14.8,17.5,5.9,132,120,49000,New York,www.goldmansachs.com
+FI-UK-004,Lloyds Banking Group,bank,UK,United Kingdom,"PRA / FCA",980.0,1765,false,LOYDGB2L,213800ZL6RTVT9L5G5Z7,,"30-00-00",,A2,A,13.9,16.2,5.1,138,112,62000,London,www.lloydsbanking.com
+FI-EU-004,Santander,bank,EU,Spain,"ECB / Banco de Espana",1830.0,1857,false,BSCHESMM,5493000IBP32UQZ0KL25,,,ES12345678,A2,A,12.8,15.1,4.7,125,109,200000,Madrid,www.santander.com
+FI-EU-005,ING Group,bank,EU,Netherlands,"ECB / DNB",1050.0,1991,false,INGBNL2A,3K5L7M9N1P3R5T7V9X2,,,NL12345678,A1,A+,14.1,16.5,5.3,136,117,61000,Amsterdam,www.ing.com
+FI-US-006,Revolut,neo_bank,UK,United Kingdom,"FCA / ECB",0.8,2015,true,REVOGB21,,,,,,,,,,,,,300,London,www.revolut.com
+FI-US-007,Citigroup,bank,US,United States,"Federal Reserve / OCC / FDIC",2410.0,1812,false,CITIUS33,3K5L7M9N1P3R5T7V9X3,021000089,,,A2,A,12.5,14.8,5.5,122,113,239000,New York,www.citigroup.com
+FI-UK-005,NatWest Group,bank,UK,United Kingdom,"PRA / FCA",850.0,1727,false,NWBKGB2L,2138002R5V5G5Z5G5Z56,,"50-00-00",,A2,A,14.0,16.3,5.0,134,111,62500,Edinburgh,www.natwestgroup.com
+FI-EU-006,UniCredit,bank,EU,Italy,"ECB / Banca d'Italia",940.0,1870,false,UNCRITMM,5493000IBP32UQZ0KL26,,,IT12345679,Baa2,BBB,13.2,15.6,4.6,129,108,75000,Milan,www.unicredit.eu
+FI-US-008,US Bancorp,bank,US,United States,"Federal Reserve / OCC / FDIC",680.0,1850,false,USBKUS44,5K7L9M1N3P5R7T9V1X4,091000022,,,Aa3,AA-,11.5,13.8,5.7,126,116,75000,Minneapolis,www.usbank.com
+FI-IN-001,State Bank of India,bank,IN,India,"RBI / SEBI",604.0,1806,false,SBININBB,5493000IBP32UQZ0KL27,,,000IN0SBI,Baa3,BBB-,12.8,15.4,5.2,135,112,245000,Mumbai,www.sbi.co.in
+FI-IN-002,HDFC Bank,bank,IN,India,"RBI",386.0,1994,false,HDFCINBB,3K5L7M9N1P3R5T7V9X6,,,000IN0HDFC,Baa2,BBB+,14.2,17.1,5.6,142,118,175000,Mumbai,www.hdfcbank.com
+FI-IN-003,ICICI Bank,bank,IN,India,"RBI",285.0,1994,false,ICICINBB,5K7L9M1N3P5R7T9V1X7,,,000IN0ICICI,Baa2,BBB+,13.9,16.5,5.3,138,115,130000,Mumbai,www.icicibank.com
+FI-IN-004,Axis Bank,bank,IN,India,"RBI",170.0,1993,false,AXISINBB,7K9L1M3N5P7R9T1V3X8,,,000IN0AXIS,Baa3,BBB,13.1,15.8,5.0,132,110,95000,Mumbai,www.axisbank.com
+FI-IN-005,Kotak Mahindra Bank,bank,IN,India,"RBI",70.0,2003,false,KKBKINBB,9L1M3N5P7R9T1V3X5Y9,,,000IN0KOTK,Baa3,BBB,13.5,16.2,5.1,136,113,58000,Mumbai,www.kotak.com
+FI-IN-006,Paytm Payments Bank,neo_bank,IN,India,"RBI",0.4,2017,true,,,,,,,,,,,,,350,Noida,www.paytmbank.com
+FI-IN-007,Razorpay,bank,IN,India,"RBI",0.2,2014,true,,,,,,,,,,,,,800,Bengaluru,www.razorpay.com
+FI-IN-008,Yes Bank,bank,IN,India,"RBI",45.0,2004,false,YESBINBB,2M4N6P8R0T2V4X6Y8Z0,,,000IN0YESB,B1,B+,12.5,15.0,4.8,125,108,25000,Mumbai,www.yesbank.in
+FI-EU-007,BBVA,bank,EU,Spain,"ECB / Banco de Espana",820.0,1857,false,BBVAESMM,7K9L1M3N5P7R9T1V3X5,,,ES12345680,A3,A-,12.0,14.5,4.9,128,111,120000,Bilbao,www.bbva.com
+FI-UK-006,Standard Chartered,bank,UK,United Kingdom,"PRA / FCA",820.0,1853,false,SCBLGB2L,8L0M2N4P6R8T0V2X4Y6,,"40-00-02",,A1,A,13.8,16.1,5.1,133,115,86000,London,www.sc.com

@@ -1,0 +1,304 @@
+@prefix bank: <https://banking-ontology.example.org/def/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+
+# ============================================================
+# ENTITY CLASSES (23 total)
+# ============================================================
+
+bank:FinancialInstitution a owl:Class ;
+    rdfs:label "Financial Institution" ;
+    rdfs:comment "A regulated entity providing financial services across US UK EU and IN jurisdictions" ;
+    rdfs:subClassOf schema:Organization .
+
+bank:Customer a owl:Class ;
+    rdfs:label "Customer" ;
+    rdfs:comment "An individual or organization holding accounts with a financial institution" ;
+    rdfs:subClassOf schema:Person .
+
+bank:Account a owl:Class ;
+    rdfs:label "Account" ;
+    rdfs:comment "A financial account held by a customer at a financial institution" ;
+    rdfs:subClassOf schema:BankAccount .
+
+bank:Product a owl:Class ;
+    rdfs:label "Product" ;
+    rdfs:comment "A financial product or service offered by a financial institution" ;
+    rdfs:subClassOf schema:Product .
+
+bank:Transaction a owl:Class ;
+    rdfs:label "Transaction" ;
+    rdfs:comment "A financial event involving movement of value between accounts or parties" ;
+    rdfs:subClassOf schema:FinancialEvent .
+
+bank:Regulation a owl:Class ;
+    rdfs:label "Regulation" ;
+    rdfs:comment "A regulatory framework or rule applicable to banking operations" .
+
+bank:Risk a owl:Class ;
+    rdfs:label "Risk" ;
+    rdfs:comment "A risk exposure or risk type that a financial institution must manage" .
+
+bank:ESG_Metric a owl:Class ;
+    rdfs:label "ESG Metric" ;
+    rdfs:comment "Environmental Social and Governance performance metrics for sustainability reporting" .
+
+bank:OpenBankingAPI a owl:Class ;
+    rdfs:label "Open Banking API" ;
+    rdfs:comment "An API endpoint exposed under open banking regulations for third-party access" .
+
+bank:Party a owl:Class ;
+    rdfs:label "Party" ;
+    rdfs:comment "A natural person or legal entity involved in banking relationships" ;
+    rdfs:subClassOf schema:Person .
+
+bank:Jurisdiction a owl:Class ;
+    rdfs:label "Jurisdiction" ;
+    rdfs:comment "A geographic or regulatory jurisdiction (US UK EU IN)" .
+
+bank:ModelRisk a owl:Class ;
+    rdfs:label "Model Risk" ;
+    rdfs:comment "Risk from AI/ML and quantitative models in banking decisions" ;
+    rdfs:subClassOf bank:Risk .
+
+bank:DigitalAsset a owl:Class ;
+    rdfs:label "Digital Asset" ;
+    rdfs:comment "Cryptocurrencies stablecoins tokenized assets and CBDCs" .
+
+bank:Branch a owl:Class ;
+    rdfs:label "Branch" ;
+    rdfs:comment "A physical or digital office location of a financial institution" ;
+    rdfs:subClassOf schema:LocalBusiness .
+
+bank:Card a owl:Class ;
+    rdfs:label "Card" ;
+    rdfs:comment "A payment card (credit debit prepaid) linked to an account" ;
+    rdfs:subClassOf schema:PaymentCard .
+
+bank:LoanAgreement a owl:Class ;
+    rdfs:label "Loan Agreement" ;
+    rdfs:comment "A contractual agreement between lender and borrower detailing loan terms" ;
+    rdfs:subClassOf schema:LoanOrCredit .
+
+bank:Collateral a owl:Class ;
+    rdfs:label "Collateral" ;
+    rdfs:comment "An asset pledged to secure a loan or credit exposure" .
+
+bank:Application a owl:Class ;
+    rdfs:label "Application" ;
+    rdfs:comment "A customer application for a financial product or service" .
+
+bank:ComplianceAlert a owl:Class ;
+    rdfs:label "Compliance Alert" ;
+    rdfs:comment "An alert from AML sanctions fraud or regulatory screening systems" .
+
+bank:Fee a owl:Class ;
+    rdfs:label "Fee" ;
+    rdfs:comment "A fee or charge applied by a financial institution" .
+
+bank:Communication a owl:Class ;
+    rdfs:label "Communication" ;
+    rdfs:comment "A communication from a financial institution to a customer" .
+
+bank:Vendor a owl:Class ;
+    rdfs:label "Vendor" ;
+    rdfs:comment "A third-party service provider engaged by a financial institution" ;
+    rdfs:subClassOf schema:Organization .
+
+bank:ExchangeRate a owl:Class ;
+    rdfs:label "Exchange Rate" ;
+    rdfs:comment "An FX exchange rate quote including bid ask mid and forward points" .
+
+bank:Employee a owl:Class ;
+    rdfs:label "Employee" ;
+    rdfs:comment "An employee of a financial institution" ;
+    rdfs:subClassOf schema:Person .
+
+# ============================================================
+# OBJECT PROPERTIES (28 total)
+# ============================================================
+
+bank:owns a owl:ObjectProperty ;
+    rdfs:label "owns" ;
+    rdfs:comment "Customer holds an Account" ;
+    rdfs:domain bank:Customer ;
+    rdfs:range bank:Account .
+
+bank:hasAccount a owl:ObjectProperty ;
+    rdfs:label "has account" ;
+    rdfs:comment "Institution services an Account" ;
+    rdfs:domain bank:FinancialInstitution ;
+    rdfs:range bank:Account .
+
+bank:appliesTo a owl:ObjectProperty ;
+    rdfs:label "applies to" ;
+    rdfs:comment "Regulation applies to an Institution" ;
+    rdfs:domain bank:Regulation ;
+    rdfs:range bank:FinancialInstitution ;
+    owl:inverseOf bank:compliesWith .
+
+bank:governs a owl:ObjectProperty ;
+    rdfs:label "governs" ;
+    rdfs:comment "Regulation governs Transaction types" ;
+    rdfs:domain bank:Regulation ;
+    rdfs:range bank:Transaction .
+
+bank:originatesFrom a owl:ObjectProperty ;
+    rdfs:label "originates from" ;
+    rdfs:comment "Transaction originates from/debits an Account" ;
+    rdfs:domain bank:Transaction ;
+    rdfs:range bank:Account .
+
+bank:benefits a owl:ObjectProperty ;
+    rdfs:label "benefits" ;
+    rdfs:comment "Product targets a Customer segment" ;
+    rdfs:domain bank:Product ;
+    rdfs:range bank:Customer .
+
+bank:classifiedAs a owl:ObjectProperty ;
+    rdfs:label "classified as" ;
+    rdfs:comment "Risk classifies an entity" ;
+    rdfs:domain bank:Risk ;
+    rdfs:range bank:Transaction .
+
+bank:registeredIn a owl:ObjectProperty ;
+    rdfs:label "registered in" ;
+    rdfs:comment "Institution is registered in a Jurisdiction" ;
+    rdfs:domain bank:FinancialInstitution ;
+    rdfs:range bank:Jurisdiction .
+
+bank:locatedIn a owl:ObjectProperty ;
+    rdfs:label "located in" ;
+    rdfs:comment "Customer resides in a Jurisdiction" ;
+    rdfs:domain bank:Customer ;
+    rdfs:range bank:Jurisdiction .
+
+bank:hasProduct a owl:ObjectProperty ;
+    rdfs:label "has product" ;
+    rdfs:comment "Institution offers a Product" ;
+    rdfs:domain bank:FinancialInstitution ;
+    rdfs:range bank:Product .
+
+bank:compliesWith a owl:ObjectProperty ;
+    rdfs:label "complies with" ;
+    rdfs:comment "Institution must follow a Regulation" ;
+    rdfs:domain bank:FinancialInstitution ;
+    rdfs:range bank:Regulation ;
+    owl:inverseOf bank:appliesTo .
+
+bank:subjectTo a owl:ObjectProperty ;
+    rdfs:label "subject to" ;
+    rdfs:comment "Risk is governed by a Regulation" ;
+    rdfs:domain bank:Risk ;
+    rdfs:range bank:Regulation .
+
+bank:reports a owl:ObjectProperty ;
+    rdfs:label "reports" ;
+    rdfs:comment "Institution reports ESG metrics" ;
+    rdfs:domain bank:FinancialInstitution ;
+    rdfs:range bank:ESG_Metric .
+
+bank:involvesParty a owl:ObjectProperty ;
+    rdfs:label "involves party" ;
+    rdfs:comment "Transaction involves a Participant" ;
+    rdfs:domain bank:Transaction ;
+    rdfs:range bank:Party .
+
+bank:tradesDigitalAsset a owl:ObjectProperty ;
+    rdfs:label "trades digital asset" ;
+    rdfs:comment "Institution supports a Digital Asset" ;
+    rdfs:domain bank:FinancialInstitution ;
+    rdfs:range bank:DigitalAsset .
+
+bank:exposesAPI a owl:ObjectProperty ;
+    rdfs:label "exposes API" ;
+    rdfs:comment "Institution provides an Open Banking API" ;
+    rdfs:domain bank:FinancialInstitution ;
+    rdfs:range bank:OpenBankingAPI .
+
+bank:hasDigitalAsset a owl:ObjectProperty ;
+    rdfs:label "has digital asset" ;
+    rdfs:comment "Customer holds Digital Assets" ;
+    rdfs:domain bank:Customer ;
+    rdfs:range bank:DigitalAsset .
+
+bank:operates a owl:ObjectProperty ;
+    rdfs:label "operates" ;
+    rdfs:comment "Institution operates a Branch" ;
+    rdfs:domain bank:FinancialInstitution ;
+    rdfs:range bank:Branch .
+
+bank:employs a owl:ObjectProperty ;
+    rdfs:label "employs" ;
+    rdfs:comment "Institution employs a person" ;
+    rdfs:domain bank:FinancialInstitution ;
+    rdfs:range bank:Employee .
+
+bank:issuedBy a owl:ObjectProperty ;
+    rdfs:label "issued by" ;
+    rdfs:comment "Card was issued by an Institution" ;
+    rdfs:domain bank:Card ;
+    rdfs:range bank:FinancialInstitution .
+
+bank:linkedTo a owl:ObjectProperty ;
+    rdfs:label "linked to" ;
+    rdfs:comment "Card is linked to an Account" ;
+    rdfs:domain bank:Card ;
+    rdfs:range bank:Account .
+
+bank:securedBy a owl:ObjectProperty ;
+    rdfs:label "secured by" ;
+    rdfs:comment "Loan is secured by Collateral" ;
+    rdfs:domain bank:LoanAgreement ;
+    rdfs:range bank:Collateral .
+
+bank:appliedBy a owl:ObjectProperty ;
+    rdfs:label "applied by" ;
+    rdfs:comment "Application was submitted by a Customer" ;
+    rdfs:domain bank:Application ;
+    rdfs:range bank:Customer .
+
+bank:generated a owl:ObjectProperty ;
+    rdfs:label "generated" ;
+    rdfs:comment "ComplianceAlert was triggered by a Transaction" ;
+    rdfs:domain bank:ComplianceAlert ;
+    rdfs:range bank:Transaction .
+
+bank:triggers a owl:ObjectProperty ;
+    rdfs:label "triggers" ;
+    rdfs:comment "ComplianceAlert relates to a Regulation" ;
+    rdfs:domain bank:ComplianceAlert ;
+    rdfs:range bank:Regulation .
+
+bank:charges a owl:ObjectProperty ;
+    rdfs:label "charges" ;
+    rdfs:comment "Fee is applied to an Account or Transaction" ;
+    rdfs:domain bank:Fee ;
+    rdfs:range bank:Account .
+
+bank:sentTo a owl:ObjectProperty ;
+    rdfs:label "sent to" ;
+    rdfs:comment "Communication was sent to a Customer" ;
+    rdfs:domain bank:Communication ;
+    rdfs:range bank:Customer .
+
+bank:providesRate a owl:ObjectProperty ;
+    rdfs:label "provides rate" ;
+    rdfs:comment "Institution provides FX Exchange Rates" ;
+    rdfs:domain bank:FinancialInstitution ;
+    rdfs:range bank:ExchangeRate .
+
+bank:engages a owl:ObjectProperty ;
+    rdfs:label "engages" ;
+    rdfs:comment "Institution engages a Vendor" ;
+    rdfs:domain bank:FinancialInstitution ;
+    rdfs:range bank:Vendor .
+
+bank:appliesFor a owl:ObjectProperty ;
+    rdfs:label "applies for" ;
+    rdfs:comment "Application is for a Product" ;
+    rdfs:domain bank:Application ;
+    rdfs:range bank:Product .

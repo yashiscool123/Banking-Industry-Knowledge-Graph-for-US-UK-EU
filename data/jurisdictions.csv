@@ -1,0 +1,5 @@
+jurisdictionId,name,code,region,currency,regulatoryBody,dataProtectionLaw,openBankingStandard,realTimePaymentScheme,centralBankRate,sovereignCreditRating,gdpTrillions,populationMillions
+JUR-US,United States,US,north_america,USD,"Federal Reserve / OCC / FDIC / SEC / CFPB / FinCEN",CCPA / GLBA / Regulation P,FDX (Financial Data Exchange),FedNow / RTP,4.5,AA+,27.36,335
+JUR-UK,United Kingdom,UK,europe,GBP,"PRA / FCA / PSR",UK GDPR / Data Protection Act 2018,CMA Open Banking Standard,Faster Payments,5.25,AA,3.34,67
+JUR-EU,European Union,EU,europe,EUR,"ECB / EBA / ESMA / EIOPA / NCAs",GDPR / ePrivacy Directive,PSD2 / Berlin Group / STET,SEPA Instant / TARGET Instant Payment Settlement (TIPS),4.0,AA,18.35,448
+JUR-IN,India,IN,asia,INR,"RBI / SEBI / IRDAI / PFRDA / IBBI",IT Act 2000 / Digital Personal Data Protection Act 2023,India Stack / UPI / Account Aggregator / OCEN,UPI / IMPS / NEFT / RTGS,6.5,BBB-,3.94,1429

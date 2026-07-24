@@ -1,0 +1,12 @@
+assetId,assetName,assetType,tokenStandard,blockchain,isCbdc,jurisdiction,marketCap,volatilityScore,circulatingSupply,maxSupply,dailyVolume,allTimeHigh,consensusMechanism
+DA-GLOBAL-001,Bitcoin,cryptocurrency,,Bitcoin,false,global,1200000000000,0.75,19700000,21000000,50000000000,73750,Proof_of_Work
+DA-GLOBAL-002,Ethereum,cryptocurrency,,Ethereum,false,global,400000000000,0.65,120500000,,15000000000,4867,Proof_of_Stake
+DA-GLOBAL-003,USDC,stablecoin,ERC-20,Ethereum,false,US,35000000000,0.05,35000000000,,2000000000,1,.02,I
+DA-US-001,US Digital Dollar (Hypothetical),cbdc,,,true,US,0,0.05,0,0,0,0,Centralized
+DA-UK-001,Britcoin (Hypothetical),cbdc,,,true,UK,0,0.05,0,0,0,0,Centralized
+DA-EU-001,Digital Euro (Hypothetical),cbdc,,,true,EU,0,0.05,0,0,0,0,Centralized
+DA-GLOBAL-004,Ethereum (Tokenized Treasury),tokenized_security,ERC-3643,Ethereum,false,US,500000000,0.3,50000000,100000000,25000000,0,I
+DA-GLOBAL-005,JPM Coin,tokenized_deposit,Quorum,Quorum,false,US,10000000,0.02,10000000,10000000,50000000,0,I
+DA-EU-002,Circle EURC,stablecoin,ERC-20,Ethereum,false,EU,1000000000,0.05,1000000000,,50000000,1,.02,Proof_of_Stake
+DA-GLOBAL-006,Solana,cryptocurrency,,Solana,false,global,80000000000,0.7,450000000,,3000000000,260,Proof_of_History
+DA-IN-001,e₹-R (Digital Rupee Retail),cbdc,,,true,IN,10000000000,0.03,100000000,500000000,500000000,0,Centralized

@@ -1,0 +1,27 @@
+cardId,cardType,cardNetwork,cardProductName,institutionId,accountId,customerId,cardholderName,expiryDate,issuedDate,status,isContactless,isTokenized,isVirtual,creditLimit,cashLimit,cardProgram,cardBrand,rewardsProgram,annualFee,currency
+CARD-US-001,credit,Visa,Chase Sapphire Reserve,FI-US-001,ACCT-US-001,CUST-US-001,John Doe,2028-05-31,2023-05-15,active,true,true,false,50000,10000,premium_rewards,Visa,Ultimate_Rewards,550,USD
+CARD-US-002,credit,Mastercard,BofA Premium Rewards,FI-US-002,ACCT-US-003,CUST-US-002,Jane Smith,2027-11-30,2023-06-01,active,true,true,false,35000,7500,premium_rewards,Mastercard,Travel_Rewards,95,USD
+CARD-US-003,debit,Visa,Chase Secure Debit,FI-US-001,ACCT-US-001,CUST-US-001,John Doe,2028-01-31,2024-01-15,active,true,true,false,0,2500,standard_checking,Visa,None,0,USD
+CARD-US-004,debit,Mastercard,BofA Core Debit,FI-US-002,ACCT-US-003,CUST-US-002,Jane Smith,2027-03-31,2023-06-01,active,true,false,false,0,3000,standard_checking,Mastercard,Preferred_Rewards,0,USD
+CARD-US-005,credit,Amex,Goldman Sachs Apple Card,FI-US-005,ACCT-US-005,CUST-US-004,Robert Johnson,2029-02-28,2024-03-01,active,true,true,true,40000,8000,rewards,Amex,Apple_Cash,0,USD
+CARD-US-006,credit,Visa,Chase Freedom Unlimited,FI-US-001,ACCT-US-001,CUST-US-001,John Doe,2027-08-31,2022-08-15,active,true,true,false,15000,5000,cashback,Visa,Freedom_Rewards,0,USD
+CARD-US-007,debit,Visa,Wells Fargo Everyday Debit,FI-US-004,,CUST-US-004,Robert Johnson,2028-10-31,2024-10-01,active,true,true,false,0,2000,standard_checking,Visa,None,0,USD
+CARD-US-008,debit,Mastercard,Chime Spending Card,FI-US-003,,CUST-US-001,John Doe,2029-04-30,2024-04-15,active,true,true,true,0,5000,digital_checking,Mastercard,None,0,USD
+CARD-UK-001,debit,Maestro,HSBC Current Account Debit,FI-UK-001,ACCT-UK-001,CUST-UK-001,James Wilson,2028-06-30,2024-09-10,active,true,true,false,0,2000,standard_current,Maestro,None,0,GBP
+CARD-UK-002,credit,Mastercard,Barclaycard Platinum,FI-UK-002,ACCT-UK-001,CUST-UK-001,James Wilson,2027-09-30,2023-09-15,active,true,true,false,12000,4000,platinum,Mastercard,Avios,25,GBP
+CARD-UK-003,debit,Mastercard,Monzo Standard Card,FI-UK-003,,CUST-UK-001,James Wilson,2029-01-31,2025-01-20,active,true,true,true,0,1500,digital_current,Mastercard,None,0,GBP
+CARD-UK-004,credit,Visa,HSBC Premier Credit,FI-UK-001,,CUST-UK-004,Sarah Connor,2028-12-31,2024-12-01,active,true,true,false,25000,6000,premier_rewards,Visa,HSBC_Rewards,195,GBP
+CARD-UK-005,debit,Visa,Lloyds Classic Debit,FI-UK-004,,CUST-UK-001,James Wilson,2027-08-31,2023-08-01,active,true,false,false,0,1000,standard_current,Visa,None,0,GBP
+CARD-EU-001,debit,Maestro,Deutsche Bank Girocard,FI-EU-001,ACCT-EU-003,CUST-EU-002,Hans Mueller,2028-10-31,2024-02-18,active,true,true,false,0,1500,standard_giro,Maestro,None,0,EUR
+CARD-EU-002,credit,Mastercard,Deutsche Bank Mastercard Platinum,FI-EU-001,ACCT-EU-003,CUST-EU-002,Hans Mueller,2028-04-30,2023-04-01,active,true,true,false,20000,5000,platinum,Mastercard,Payback,59,EUR
+CARD-EU-003,debit,Visa,BNP Paribas Visa Premier,FI-EU-002,ACCT-EU-001,CUST-EU-001,Marie Dubois,2029-03-31,2024-04-22,active,true,true,false,0,3000,premium_current,Visa,None,0,EUR
+CARD-EU-004,credit,Mastercard,BNP Paribas Mastercard Gold,FI-EU-002,ACCT-EU-001,CUST-EU-001,Marie Dubois,2027-11-30,2023-11-01,active,true,true,false,30000,8000,gold,Mastercard,Cashback,89,EUR
+CARD-EU-005,debit,Mastercard,N26 Metal Card,FI-EU-003,,CUST-EU-003,Hans Mueller,2029-06-30,2024-06-01,active,true,true,true,0,4000,premium_digital,Mastercard,None,16.90,EUR
+CARD-EU-006,credit,Visa,Santander Visa Platinum,FI-EU-004,,CUST-EU-005,Pedro Garcia,2028-02-28,2024-02-14,active,true,true,false,15000,4000,platinum,Visa,Travel_Insurance,45,EUR
+CARD-IN-001,debit,RuPay,SBI RuPay Platinum Debit,FI-IN-001,ACCT-IN-001,CUST-IN-001,Arun Sharma,2029-06-30,2024-07-01,active,true,true,false,0,50000,premium_savings,RuPay,None,0,INR
+CARD-IN-002,credit,Visa,ICICI Visa Platinum Credit,FI-IN-003,ACCT-IN-005,CUST-IN-005,Deepa Krishnan,2028-12-31,2025-02-01,active,true,true,false,300000,100000,platinum,Visa,Citibank_Rewards,2500,INR
+CARD-IN-003,debit,Maestro,HDFC Easy Shop Debit,FI-IN-002,ACCT-IN-002,CUST-IN-002,Priya Patel,2029-09-30,2024-11-20,active,true,true,false,0,25000,standard_current,Maestro,None,0,INR
+CARD-IN-004,debit,RuPay,Paytm UPI RuPay Card,FI-IN-006,,CUST-IN-001,Arun Sharma,2030-02-28,2025-02-01,active,true,true,true,0,15000,digital_wallet,RuPay,Paytm_Cashback,0,INR
+CARD-IN-005,credit,RuPay,SBI RuPay JCB Credit,FI-IN-001,,CUST-IN-005,Deepa Krishnan,2029-03-31,2024-03-15,active,true,true,false,200000,50000,premium_rewards,RuPay,SBI_Rewards,1500,INR
+CARD-IN-006,debit,Mastercard,Axis Burgundy Debit,FI-IN-004,,CUST-IN-001,Arun Sharma,2028-08-31,2023-08-01,active,true,true,false,0,100000,premium_current,Mastercard,Axis_Privilege,0,INR
+CARD-IN-007,credit,RuPay,Kotak RuPay Royale,FI-IN-005,,CUST-IN-005,Deepa Krishnan,2028-04-30,2023-04-01,active,true,true,false,500000,150000,royale,RuPay,Kotak_Rewards,5000,INR

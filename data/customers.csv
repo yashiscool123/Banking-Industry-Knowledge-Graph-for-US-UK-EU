@@ -1,0 +1,29 @@
+customerId,customerType,name,jurisdiction,country,segment,riskProfile,onboardingDate,kycStatus,amlStatus,creditScore,annualIncome,netWorth,occupation,educationLevel,maritalStatus,dependents,yearsAtResidence,yearsEmployed,taxIdUsEIN,taxIdUkUTR,taxIdEuVAT
+CUST-US-001,retail,John Doe,US,United States,affluent,low,2024-01-15,verified,clear,740,125000,450000,Software Engineer,Bachelors,married,2,5,8,12-3456789,,
+CUST-US-002,retail,Jane Smith,US,United States,high_net_worth,low,2023-06-01,verified,clear,790,350000,1800000,Physician,Masters,married,1,12,15,98-7654321,,
+CUST-US-003,corporate,Acme Corp,US,United States,mid_corp,medium,2022-03-20,verified,clear,720,80000000,0,Manufacturing CEO,Bachelors,married,3,0,20,45-6789012,,
+CUST-UK-001,retail,James Wilson,UK,United Kingdom,mass_market,low,2024-09-10,verified,clear,710,55000,125000,Teacher,Bachelors,single,0,3,6,,12345-67890,
+CUST-UK-002,smb,TechStart Ltd,UK,United Kingdom,smb,medium,2023-11-05,verified,clear,680,1200000,0,Technology Founder,Masters,single,0,0,8,,23456-78901,
+CUST-UK-003,corporate,GlobalTrade UK Plc,UK,United Kingdom,large_corp,low,2021-07-15,verified,clear,760,250000000,0,CEO,PhD,married,2,0,30,,34567-89012,
+CUST-EU-001,retail,Marie Dubois,EU,France,affluent,low,2024-04-22,verified,clear,770,95000,350000,Architect,Bachelors,married,1,8,12,,,FR12345678901
+CUST-EU-002,retail,Hans Mueller,EU,Germany,affluent,low,2024-02-18,verified,clear,750,110000,280000,Engineer,Masters,married,2,10,15,,,DE12345678901
+CUST-EU-003,corporate,Continental GmbH,EU,Germany,large_corp,medium,2022-08-30,verified,clear,730,500000000,0,CEO,PhD,married,1,0,25,,,DE98765432109
+CUST-EU-004,smb,Roma SRL,EU,Italy,smb,medium,2023-10-12,verified,clear,660,800000,0,Owner,High School,married,3,0,12,,,IT12345678901
+CUST-US-004,retail,Robert Johnson,US,United States,high_net_worth,low,2022-12-01,verified,clear,810,850000,6200000,Investment Banker,PhD,married,2,15,22,34-5678901,,
+CUST-US-005,corporate,MegaCorp International,US,United States,institutional,medium,2020-01-15,verified,clear,750,10000000000,0,CFO,Masters,married,3,0,35,56-7890123,,
+CUST-UK-004,retail,Sarah Connor,UK,United Kingdom,affluent,low,2025-01-20,verified,clear,760,95000,320000,Lawyer,Postgraduate,single,0,4,10,,45678-90123,
+CUST-EU-005,retail,Pedro Garcia,EU,Spain,mass_market,low,2025-02-14,verified,clear,690,38000,85000,Retail Manager,Bachelors,married,2,6,5,,,ES12345678901
+CUST-EU-006,institutional,EuroFund Asset Mgmt,EU,Ireland,institutional,low,2021-05-01,verified,clear,780,60000000,0,Fund Director,Masters,married,1,0,20,,,IE12345678901
+CUST-US-006,retail,Maria Gonzalez,US,United States,mass_market,low,2024-06-01,verified,clear,700,65000,150000,Nurse,Bachelors,married,2,3,4,78-9012345,,
+CUST-UK-005,retail,David Thompson,UK,United Kingdom,mass_market,low,2024-11-15,verified,clear,695,42000,95000,Administrator,High School,divorced,1,7,12,,56789-01234,
+CUST-EU-007,retail,Anna Kovacs,EU,France,affluent,low,2024-08-20,verified,clear,735,85000,260000,Consultant,Masters,single,0,2,6,,,FR23456789012
+CUST-US-007,smb,Green Energy Solutions LLC,US,United States,smb,medium,2023-09-01,verified,clear,700,2500000,0,CEO,Bachelors,married,2,0,10,90-1234567,,
+CUST-UK-006,retail,Emily Watson,UK,United Kingdom,affluent,low,2024-04-01,verified,clear,745,88000,290000,Marketing Director,Postgraduate,single,1,5,8,,67890-12345,
+CUST-EU-008,retail,Carlos Silva,EU,Portugal,mass_market,low,2025-01-10,verified,clear,670,32000,65000,Café Owner,High School,married,2,15,12,,,PT12345678901
+CUST-US-008,retail,Patricia Williams,US,United States,high_net_worth,low,2021-06-15,verified,clear,820,750000,5200000,Real Estate Developer,Bachelors,married,3,20,25,01-2345678,,
+CUST-IN-001,retail,Arun Sharma,IN,India,affluent,low,2024-07-01,verified,clear,760,1800000,15000000,Software Architect,Masters,married,2,8,10,,,
+CUST-IN-002,retail,Priya Patel,IN,India,mass_market,low,2024-11-20,verified,clear,720,960000,4500000,Teacher,Bachelors,married,1,5,7,,,
+CUST-IN-003,corporate,Bharat Motors Ltd,IN,India,large_corp,medium,2022-06-15,verified,clear,750,35000000000,0,CEO,Masters,married,2,0,20,,,
+CUST-IN-004,smb,SpiceRoute Exports,IN,India,smb,medium,2023-09-01,verified,clear,680,72000000,0,Owner,Bachelors,married,3,0,12,,,
+CUST-IN-005,retail,Deepa Krishnan,IN,India,affluent,low,2025-02-01,verified,clear,790,3200000,22000000,Chartered Accountant,PhD,single,0,3,8,,,
+CUST-IN-006,retail,Vikram Singh,IN,India,mass_market,low,2024-04-15,verified,clear,710,600000,1800000,Farm Owner,High School,married,4,20,25,,,

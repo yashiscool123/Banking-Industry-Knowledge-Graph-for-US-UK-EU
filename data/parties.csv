@@ -1,0 +1,22 @@
+partyId,partyType,role,firstName,lastName,organizationName,dateOfBirth,nationality,countryOfResidence,taxResidency,leiCode,isPoliticallyExposed
+PARTY-US-001,individual,account_holder,John,Doe,,1985-04-12,US,United States,US,,false
+PARTY-US-002,individual,joint_holder,Jane,Doe,,1987-09-20,US,United States,US,,false
+PARTY-US-003,organization,borrower,,,Acme Corp Ltd,0,US,United States,US,5493000IBP32UQZ0KL24,false
+PARTY-US-004,organization,beneficiary,,,Supplier Inc,0,CA,Canada,CA,7H6GL4QY2SXJ6L6K9H84,false
+PARTY-UK-001,individual,account_holder,James,Wilson,,1990-03-05,GB,United Kingdom,UK,,false
+PARTY-UK-002,organization,borrower,,,TechStart Ltd,0,GB,United Kingdom,UK,213800ZL6RTVT9L5G5Z7,false
+PARTY-UK-003,organization,beneficiary,,,GlobalTrade UK Plc,0,GB,United Kingdom,UK,2138002R5V5G5Z5G5Z55,false
+PARTY-EU-001,individual,account_holder,Marie,Dubois,,1975-08-15,FR,France,FR,,false
+PARTY-EU-002,individual,account_holder,Hans,Mueller,,1968-12-01,DE,Germany,DE,,true
+PARTY-EU-003,organization,borrower,,,Continental GmbH,0,DE,Germany,DE,7LTWFZYIC4Y5J6K9H72A,false
+PARTY-EU-004,organization,beneficiary,,,EuroFund Asset Mgmt,0,IE,Ireland,IE,R0MUWSFPU8MPRO8K5P83,false
+PARTY-US-005,individual,beneficiary,Robert,Johnson,,1972-06-30,US,United States,US,,false
+PARTY-UK-004,individual,guarantor,Sarah,Connor,,1988-11-10,GB,United Kingdom,UK,,false
+PARTY-EU-005,individual,authorized_user,Pedro,Garcia,,1995-02-20,ES,Spain,ES,,false
+PARTY-IN-001,individual,account_holder,Arun,Sharma,,1986-05-15,IN,India,IN,,false
+PARTY-IN-002,individual,account_holder,Priya,Patel,,1992-11-30,IN,India,IN,,false
+PARTY-IN-003,organization,borrower,,,Bharat Motors Ltd,0,IN,India,IN,3358000BHP32UQZ0KL25,false
+PARTY-IN-004,organization,borrower,,,SpiceRoute Exports,0,IN,India,IN,7H6GL4QY2SXJ6L6K9H85,false
+PARTY-IN-005,organization,beneficiary,,,Paytm Merchant,0,IN,India,IN,,false
+PARTY-IN-006,individual,beneficiary,Deepa,Krishnan,,1988-03-22,IN,India,IN,,false
+PARTY-IN-007,individual,beneficiary,Vikram,Singh,,1975-08-10,IN,India,IN,,false

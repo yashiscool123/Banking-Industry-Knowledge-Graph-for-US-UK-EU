@@ -1,0 +1,195 @@
+# Banking Industry Ontology - Expanded SPARQL Queries (v2.0)
+PREFIX bank: <https://banking-ontology.example.org/def/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+# ============================================================
+# Query 1: Banks with their branches and services
+# ============================================================
+SELECT ?bankName ?branchName ?branchType ?city ?servicesOffered
+WHERE {
+  ?bank a bank:FinancialInstitution ; bank:name ?bankName .
+  ?bank bank:operates ?branch .
+  ?branch a bank:Branch ; bank:branchName ?branchName ;
+          bank:branchType ?branchType ; bank:city ?city ;
+          bank:servicesOffered ?servicesOffered .
+}
+ORDER BY ?bankName
+
+# ============================================================
+# Query 2: Customer card portfolio with limits
+# ============================================================
+SELECT ?customerName ?cardType ?cardNetwork ?creditLimit ?expiryDate
+WHERE {
+  ?customer a bank:Customer ; bank:name ?customerName .
+  ?card a bank:Card ; bank:customerId ?customerId ; bank:cardType ?cardType ;
+         bank:cardNetwork ?cardNetwork ; bank:creditLimit ?creditLimit ;
+         bank:expiryDate ?expiryDate .
+}
+ORDER BY DESC(?creditLimit)
+
+# ============================================================
+# Query 3: Loan portfolio with collateral details
+# ============================================================
+SELECT ?loanId ?loanType ?principalAmount ?outstandingBalance ?collateralType
+       ?collateralValue ?lienPosition
+WHERE {
+  ?loan a bank:LoanAgreement ; bank:loanId ?loanId ; bank:loanType ?loanType ;
+         bank:principalAmount ?principalAmount ;
+         bank:outstandingBalance ?outstandingBalance .
+  OPTIONAL {
+    ?loan bank:securedBy ?collateral .
+    ?collateral a bank:Collateral ; bank:collateralType ?collateralType ;
+                bank:estimatedValue ?collateralValue ; bank:lienPosition ?lienPosition .
+  }
+}
+ORDER BY DESC(?outstandingBalance)
+
+# ============================================================
+# Query 4: Compliance alerts by severity and regulation
+# ============================================================
+SELECT ?alertType ?severity ?status ?isFalsePositive ?regulationName
+WHERE {
+  ?alert a bank:ComplianceAlert ; bank:alertType ?alertType ;
+         bank:severity ?severity ; bank:status ?status ;
+         bank:isFalsePositive ?isFalsePositive .
+  OPTIONAL {
+    ?alert bank:triggers ?regulation .
+    ?regulation a bank:Regulation ; bank:name ?regulationName .
+  }
+}
+ORDER BY DESC(?severity)
+
+# ============================================================
+# Query 5: Fee analysis by type and frequency
+# ============================================================
+SELECT ?feeType ?feeName ?amount ?currency ?frequency ?waiverConditions
+WHERE {
+  ?fee a bank:Fee ; bank:feeType ?feeType ; bank:feeName ?feeName ;
+        bank:amount ?amount ; bank:currency ?currency ;
+        bank:frequency ?frequency .
+  OPTIONAL { ?fee bank:waiverConditions ?waiverConditions . }
+}
+ORDER BY ?feeType DESC(?amount)
+
+# ============================================================
+# Query 6: Communication regulatory compliance
+# ============================================================
+SELECT ?customerName ?communicationType ?channel ?sentDate ?regulationName
+WHERE {
+  ?comm a bank:Communication ; bank:communicationType ?communicationType ;
+         bank:channel ?channel ; bank:sentDate ?sentDate ;
+         bank:isRegulatoryRequired true .
+  OPTIONAL {
+    ?comm bank:regulationId ?regId .
+    ?regulation a bank:Regulation ; bank:name ?regulationName .
+  }
+  ?comm bank:customerId ?custId .
+  ?customer a bank:Customer ; bank:name ?customerName .
+}
+ORDER BY DESC(?sentDate)
+
+# ============================================================
+# Query 7: Application to approval funnel
+# ============================================================
+SELECT ?applicationType ?decision ?count(?applicationId) AS ?count
+WHERE {
+  ?app a bank:Application ; bank:applicationType ?applicationType ;
+        bank:decision ?decision .
+}
+GROUP BY ?applicationType ?decision
+ORDER BY ?applicationType
+
+# ============================================================
+# Query 8: Vendors by criticality and jurisdiction
+# ============================================================
+SELECT ?vendorName ?vendorType ?category ?criticalityRating ?cyberRiskRating
+       ?contractStartDate ?contractEndDate
+WHERE {
+  ?vendor a bank:Vendor ; bank:vendorName ?vendorName ;
+           bank:vendorType ?vendorType ; bank:category ?category ;
+           bank:criticalityRating ?criticalityRating ;
+           bank:cyberRiskRating ?cyberRiskRating ;
+           bank:contractStartDate ?contractStartDate ;
+           bank:contractEndDate ?contractEndDate .
+}
+ORDER BY DESC(?criticalityRating)
+
+# ============================================================
+# Query 9: FX rates with forward points
+# ============================================================
+SELECT ?baseCurrency ?quoteCurrency ?bidRate ?askRate ?midRate
+       ?forwardPoints1m ?forwardPoints3m ?source
+WHERE {
+  ?rate a bank:ExchangeRate ; bank:baseCurrency ?baseCurrency ;
+         bank:quoteCurrency ?quoteCurrency ; bank:bidRate ?bidRate ;
+         bank:askRate ?askRate ; bank:midRate ?midRate .
+  OPTIONAL { ?rate bank:forwardPoints1m ?forwardPoints1m . }
+  OPTIONAL { ?rate bank:forwardPoints3m ?forwardPoints3m . }
+  OPTIONAL { ?rate bank:source ?source . }
+}
+ORDER BY ?baseCurrency ?quoteCurrency
+
+# ============================================================
+# Query 10: Full graph - capital adequacy and risk
+# ============================================================
+SELECT ?bankName ?cet1Ratio ?totalCapitalRatio ?lcrPercent
+       ?riskType ?severity ?regulationName
+WHERE {
+  ?bank a bank:FinancialInstitution ; bank:name ?bankName ;
+         bank:cet1Ratio ?cet1Ratio ; bank:totalCapitalRatio ?totalCapitalRatio ;
+         bank:lcrPercent ?lcrPercent .
+  OPTIONAL {
+    ?risk a bank:Risk ; bank:riskType ?riskType ; bank:severity ?severity .
+    OPTIONAL {
+      ?risk bank:subjectTo ?reg .
+      ?reg a bank:Regulation ; bank:name ?regulationName .
+    }
+  }
+}
+ORDER BY DESC(?cet1Ratio)
+
+# ============================================================
+# Query 11: Indian customers using UPI transactions
+# ============================================================
+SELECT ?customerName ?accountId ?transactionId ?amount ?timestamp
+WHERE {
+  ?customer a bank:Customer ; bank:name ?customerName ;
+            bank:jurisdiction "IN" .
+  ?customer bank:customerId ?customerId .
+  ?txn a bank:Transaction ; bank:sourceAccountId ?accountId ;
+        bank:transactionId ?transactionId ; bank:amount ?amount ;
+        bank:timestamp ?timestamp .
+  FILTER(CONTAINS(LCASE(?txnType), "upi"))
+}
+ORDER BY DESC(?timestamp)
+
+# ============================================================
+# Query 12: Banks registered in India with RuPay cards
+# ============================================================
+SELECT ?bankName ?institutionType ?cardId ?cardType ?cardProductName ?creditLimit
+WHERE {
+  ?bank a bank:FinancialInstitution ; bank:name ?bankName ;
+         bank:institutionType ?institutionType .
+  ?bank bank:registeredIn ?jurisdiction .
+  ?jurisdiction a bank:Jurisdiction ; bank:code "IN" .
+  ?card a bank:Card ; bank:institutionId ?bankId ;
+         bank:cardId ?cardId ; bank:cardType ?cardType ;
+         bank:cardNetwork "RuPay" .
+  OPTIONAL { ?card bank:cardProductName ?cardProductName . }
+  OPTIONAL { ?card bank:creditLimit ?creditLimit . }
+}
+ORDER BY ?bankName
+
+# ============================================================
+# Query 13: Indian regulations applicable to digital payments
+# ============================================================
+SELECT ?regulationName ?category ?subCategory ?enforcementBody ?yearIntroduced
+WHERE {
+  ?reg a bank:Regulation ; bank:name ?regulationName ;
+        bank:jurisdiction "IN" ; bank:category ?category .
+  OPTIONAL { ?reg bank:subCategory ?subCategory . }
+  OPTIONAL { ?reg bank:enforcementBody ?enforcementBody . }
+  OPTIONAL { ?reg bank:yearIntroduced ?yearIntroduced . }
+  FILTER(?category = "payments" || ?category = "data_protection" || ?category = "aml_ctf")
+}
+ORDER BY ?regulationName

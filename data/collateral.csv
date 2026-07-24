@@ -1,0 +1,21 @@
+collateralId,loanId,collateralType,description,estimatedValue,valuationDate,valuationCurrency,valuationMethod,isPerfected,lienPosition,location,custodian,insurancePolicyRef,revaluationFrequency
+COLL-US-001,LN-US-001,real_estate_residential,123 Main St Anytown NY 12345,550000,2024-01-10,USD,appraisal,true,first,123 Main St Anytown NY 12345,,HOM-INS-1001,annual
+COLL-US-002,LN-US-002,real_estate_residential,789 Oak Ave Beverly Hills CA 90210,1200000,2024-05-20,USD,automated_valuation,true,first,789 Oak Ave Beverly Hills CA 90210,,HOM-INS-1002,annual
+COLL-US-003,LN-US-003,real_estate_residential,456 Pine Rd Chicago IL 60614,400000,2024-02-28,USD,appraisal,true,first,456 Pine Rd Chicago IL 60614,,HOM-INS-1003,annual
+COLL-US-004,LN-US-004,cash_deposit,Operating cash collateral account at BofA,500000,2024-04-01,USD,cash_value,true,first,Charlotte NC,Bank of America,,quarterly
+COLL-US-005,LN-US-005,accounts_receivable,Trade receivables from Fortune 500 clients,3500000,2024-06-01,USD,aging_analysis,true,first,Dallas TX,MegaCorp International,,monthly
+COLL-US-006,LN-US-005,real_estate_commercial,567 Commerce Dr Dallas TX 75201,4500000,2024-05-15,USD,appraisal,true,second,567 Commerce Dr Dallas TX 75201,,COM-INS-1001,annual
+COLL-UK-001,LN-UK-001,real_estate_residential,15 High Street London E1 6AN,320000,2024-09-01,GBP,automated_valuation,true,first,15 High Street London E1 6AN,,HOM-INS-2001,annual
+COLL-UK-002,LN-UK-002,real_estate_residential,8 The Green Bath BA1 2JD,500000,2024-01-15,GBP,appraisal,true,first,8 The Green Bath BA1 2JD,,HOM-INS-2002,annual
+COLL-UK-003,LN-UK-003,equipment,Industrial 3D printing equipment and robotics suite,180000,2024-01-25,GBP,appraisal,true,first,Unit 4 Tech Park Birmingham B4 6RB,TechStart Ltd,,annual
+COLL-UK-004,LN-UK-004,inventory_commodities,Imported electronics and semiconductor inventory,900000,2024-02-28,GBP,invoice_based,true,first,Southampton Port Warehouse,Apex Logistics,,monthly
+COLL-EU-001,LN-EU-001,real_estate_residential,Musterstrasse 10 10115 Berlin,450000,2024-07-15,EUR,appraisal,true,first,Musterstrasse 10 10115 Berlin,,HOM-INS-3001,annual
+COLL-EU-002,LN-EU-002,real_estate_residential,15 Rue de Rivoli 75001 Paris,700000,2024-04-10,EUR,appraisal,true,first,15 Rue de Rivoli 75001 Paris,,HOM-INS-3002,annual
+COLL-EU-003,LN-EU-003,real_estate_industrial,Industriestrasse 20 40235 Dusseldorf,6000000,2024-01-05,EUR,appraisal,true,first,Industriestrasse 20 40235 Dusseldorf,,COM-INS-3001,annual
+COLL-EU-004,LN-EU-004,infrastructure,Operational solar farm in Andalusia 50MW capacity,18000000,2024-04-30,EUR,independent_engineer_report,true,first,Andalusia Spain,Roma SRL,,annual
+COLL-EU-005,LN-EU-005,cash_deposit,Import-export collateral deposit at Santander,300000,2024-03-01,EUR,cash_value,true,first,Madrid Spain,Santander,,quarterly
+COLL-EU-006,LN-EU-006,real_estate_residential,Calle Mayor 5 28013 Madrid,360000,2025-02-20,EUR,automated_valuation,true,first,Calle Mayor 5 28013 Madrid,,HOM-INS-3003,annual
+COLL-IN-001,LN-IN-001,real_estate_commercial,Bandra Kurla Complex Mumbai Maharashtra 400051,120000000,2022-07-15,INR,appraisal,true,first,BKC Mumbai Maharashtra 400051,,COM-INS-4001,annual
+COLL-IN-002,LN-IN-002,accounts_receivable,Export receivables from US and EU buyers,9000000,2023-10-15,INR,aging_analysis,true,first,Chennai Tamil Nadu 600001,SpiceRoute Exports,,monthly
+COLL-IN-003,LN-IN-003,real_estate_residential,Andheri West Mumbai Maharashtra 400053,6500000,2024-07-15,INR,automated_valuation,true,first,Andheri West Mumbai Maharashtra 400053,,HOM-INS-4001,annual
+COLL-IN-004,LN-IN-004,real_estate_residential,Koramangala Bangalore Karnataka 560034,16000000,2025-02-15,INR,appraisal,true,first,Koramangala Bangalore Karnataka 560034,,HOM-INS-4002,annual

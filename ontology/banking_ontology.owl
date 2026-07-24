@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:schema="http://schema.org/"
+         xmlns:bank="https://banking-ontology.example.org/def/">
+
+  <owl:Ontology rdf:about="https://banking-ontology.example.org/">
+    <rdfs:label>Banking Industry Ontology - US, UK, EU &amp; IN v2.0</rdfs:label>
+    <rdfs:comment>Expanded ontology for the banking industry covering 23 entity types and 28 relationship types across US, UK, EU, and IN (India) jurisdictions. Supports GraphRAG, Neo4j, Amazon Neptune, and all OWL 2 compatible reasoners.</rdfs:comment>
+    <owl:versionInfo>2.0.0</owl:versionInfo>
+  </owl:Ontology>
+
+  <!-- Core Entity Classes -->
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/FinancialInstitution">
+    <rdfs:label>Financial Institution</rdfs:label>
+    <rdfs:comment>A regulated entity providing financial services (bank, credit union, building society, neo-bank, investment bank)</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://schema.org/Organization"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/Customer">
+    <rdfs:label>Customer</rdfs:label>
+    <rdfs:comment>An individual or organization that holds accounts with a financial institution</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://schema.org/Person"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/Account">
+    <rdfs:label>Account</rdfs:label>
+    <rdfs:comment>A financial account held by a customer at a financial institution</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://schema.org/BankAccount"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/Product">
+    <rdfs:label>Product</rdfs:label>
+    <rdfs:comment>A financial product or service offered by a financial institution</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://schema.org/Product"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/Transaction">
+    <rdfs:label>Transaction</rdfs:label>
+    <rdfs:comment>A financial event involving movement of value</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://schema.org/FinancialEvent"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/Regulation">
+    <rdfs:label>Regulation</rdfs:label>
+    <rdfs:comment>A regulatory framework or rule applicable to banking operations</rdfs:comment>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/Risk">
+    <rdfs:label>Risk</rdfs:label>
+    <rdfs:comment>A risk exposure or risk type that a financial institution must manage</rdfs:comment>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/ESG_Metric">
+    <rdfs:label>ESG Metric</rdfs:label>
+    <rdfs:comment>Environmental, Social, and Governance performance metrics</rdfs:comment>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/OpenBankingAPI">
+    <rdfs:label>Open Banking API</rdfs:label>
+    <rdfs:comment>API endpoint for open banking third-party access</rdfs:comment>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/Party">
+    <rdfs:label>Party</rdfs:label>
+    <rdfs:comment>A natural person or legal entity involved in banking relationships</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://schema.org/Person"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/Jurisdiction">
+    <rdfs:label>Jurisdiction</rdfs:label>
+    <rdfs:comment>A geographic or regulatory jurisdiction (US, UK, EU, IN, or sub-division)</rdfs:comment>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/ModelRisk">
+    <rdfs:label>Model Risk</rdfs:label>
+    <rdfs:comment>Risk arising from AI/ML and quantitative models in banking decisions</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="https://banking-ontology.example.org/def/Risk"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/DigitalAsset">
+    <rdfs:label>Digital Asset</rdfs:label>
+    <rdfs:comment>Cryptocurrencies, stablecoins, tokenized assets, and CBDCs</rdfs:comment>
+  </owl:Class>
+
+  <!-- Extended Entity Classes -->
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/Branch">
+    <rdfs:label>Branch</rdfs:label>
+    <rdfs:comment>A physical or digital office location of a financial institution</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://schema.org/LocalBusiness"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/Card">
+    <rdfs:label>Card</rdfs:label>
+    <rdfs:comment>A payment card (credit, debit, prepaid, charge) linked to an account</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://schema.org/PaymentCard"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/LoanAgreement">
+    <rdfs:label>Loan Agreement</rdfs:label>
+    <rdfs:comment>A contractual agreement between lender and borrower</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://schema.org/LoanOrCredit"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/Collateral">
+    <rdfs:label>Collateral</rdfs:label>
+    <rdfs:comment>An asset pledged to secure a loan or credit exposure</rdfs:comment>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/Application">
+    <rdfs:label>Application</rdfs:label>
+    <rdfs:comment>A customer application for a financial product or service</rdfs:comment>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/ComplianceAlert">
+    <rdfs:label>Compliance Alert</rdfs:label>
+    <rdfs:comment>An alert from AML, sanctions, fraud, or regulatory screening</rdfs:comment>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/Fee">
+    <rdfs:label>Fee</rdfs:label>
+    <rdfs:comment>A fee or charge applied by a financial institution</rdfs:comment>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/Communication">
+    <rdfs:label>Communication</rdfs:label>
+    <rdfs:comment>A communication from a financial institution to a customer</rdfs:comment>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/Vendor">
+    <rdfs:label>Vendor</rdfs:label>
+    <rdfs:comment>A third-party service provider engaged by a financial institution</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://schema.org/Organization"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/ExchangeRate">
+    <rdfs:label>Exchange Rate</rdfs:label>
+    <rdfs:comment>An FX exchange rate quote</rdfs:comment>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://banking-ontology.example.org/def/Employee">
+    <rdfs:label>Employee</rdfs:label>
+    <rdfs:comment>An employee of a financial institution</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://schema.org/Person"/>
+  </owl:Class>
+
+  <!-- Object Properties (28 total) -->
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/owns">
+    <rdfs:label>owns</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/Customer"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Account"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/hasAccount">
+    <rdfs:label>has account</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/FinancialInstitution"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Account"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/appliesTo">
+    <rdfs:label>applies to</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/Regulation"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/FinancialInstitution"/>
+    <owl:inverseOf rdf:resource="https://banking-ontology.example.org/def/compliesWith"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/governs">
+    <rdfs:label>governs</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/Regulation"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Transaction"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/originatesFrom">
+    <rdfs:label>originates from</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/Transaction"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Account"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/benefits">
+    <rdfs:label>benefits</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/Product"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Customer"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/registeredIn">
+    <rdfs:label>registered in</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/FinancialInstitution"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Jurisdiction"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/locatedIn">
+    <rdfs:label>located in</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/Customer"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Jurisdiction"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/hasProduct">
+    <rdfs:label>has product</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/FinancialInstitution"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Product"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/compliesWith">
+    <rdfs:label>complies with</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/FinancialInstitution"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Regulation"/>
+    <owl:inverseOf rdf:resource="https://banking-ontology.example.org/def/appliesTo"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/subjectTo">
+    <rdfs:label>subject to</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/Risk"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Regulation"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/reports">
+    <rdfs:label>reports</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/FinancialInstitution"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/ESG_Metric"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/involvesParty">
+    <rdfs:label>involves party</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/Transaction"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Party"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/tradesDigitalAsset">
+    <rdfs:label>trades digital asset</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/FinancialInstitution"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/DigitalAsset"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/exposesAPI">
+    <rdfs:label>exposes API</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/FinancialInstitution"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/OpenBankingAPI"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/operates">
+    <rdfs:label>operates</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/FinancialInstitution"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Branch"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/employs">
+    <rdfs:label>employs</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/FinancialInstitution"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Employee"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/issuedBy">
+    <rdfs:label>issued by</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/Card"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/FinancialInstitution"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/linkedTo">
+    <rdfs:label>linked to</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/Card"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Account"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/securedBy">
+    <rdfs:label>secured by</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/LoanAgreement"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Collateral"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/appliedBy">
+    <rdfs:label>applied by</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/Application"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Customer"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/appliesFor">
+    <rdfs:label>applies for</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/Application"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Product"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/generated">
+    <rdfs:label>generated</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/ComplianceAlert"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Transaction"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/triggers">
+    <rdfs:label>triggers</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/ComplianceAlert"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Regulation"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/charges">
+    <rdfs:label>charges</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/Fee"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Account"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/sentTo">
+    <rdfs:label>sent to</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/Communication"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Customer"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/providesRate">
+    <rdfs:label>provides rate</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/FinancialInstitution"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/ExchangeRate"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://banking-ontology.example.org/def/engages">
+    <rdfs:label>engages</rdfs:label>
+    <rdfs:domain rdf:resource="https://banking-ontology.example.org/def/FinancialInstitution"/>
+    <rdfs:range rdf:resource="https://banking-ontology.example.org/def/Vendor"/>
+  </owl:ObjectProperty>
+
+</rdf:RDF>

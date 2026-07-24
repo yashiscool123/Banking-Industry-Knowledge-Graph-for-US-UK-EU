@@ -1,0 +1,589 @@
+{
+  "@context": {
+    "schema": "http://schema.org/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "bank": "https://banking-ontology.example.org/def/",
+    "bank:name": { "@type": "xsd:string" },
+    "bank:description": { "@type": "xsd:string" },
+    "bank:jurisdiction": { "@type": "xsd:string" }
+  },
+  "@graph": [
+    {
+      "@id": "bank:FinancialInstitution",
+      "@type": "owl:Class",
+      "rdfs:label": "Financial Institution",
+      "rdfs:comment": "A regulated entity providing financial services (bank, credit union, building society, neo-bank, investment bank, payments bank, savings association)",
+      "rdfs:subClassOf": { "@id": "schema:Organization" },
+      "bank:attributes": [
+        "institutionId", "name", "institutionType", "jurisdiction", "country",
+        "regulator", "totalAssets", "foundedYear", "digitalOnly", "swiftBic",
+        "leiCode", "abaRouting", "sortCode", "euBankId",
+        "creditRatingMoody", "creditRatingSP", "cet1Ratio", "totalCapitalRatio",
+        "leverageRatio", "lcrPercent", "nsfrPercent", "employeeCount",
+        "headquartersCity", "website"
+      ]
+    },
+    {
+      "@id": "bank:Customer",
+      "@type": "owl:Class",
+      "rdfs:label": "Customer",
+      "rdfs:comment": "An individual or organization that holds accounts with a financial institution",
+      "rdfs:subClassOf": { "@id": "schema:Person" },
+      "bank:attributes": [
+        "customerId", "customerType", "name", "jurisdiction", "country",
+        "segment", "riskProfile", "onboardingDate", "kycStatus", "amlStatus",
+        "creditScore", "annualIncome", "netWorth", "occupation",
+        "educationLevel", "maritalStatus", "dependents", "yearsAtResidence",
+        "yearsEmployed", "taxIdUsEIN", "taxIdUkUTR", "taxIdEuVAT"
+      ]
+    },
+    {
+      "@id": "bank:Account",
+      "@type": "owl:Class",
+      "rdfs:label": "Account",
+      "rdfs:comment": "A financial account held by a customer at a financial institution",
+      "rdfs:subClassOf": { "@id": "schema:BankAccount" },
+      "bank:attributes": [
+        "accountId", "accountType", "accountSubType", "currency", "balance",
+        "status", "openedDate", "closedDate", "interestRate", "overdraftLimit",
+        "iban", "bban", "accountNumber", "sortCodeUk", "routingNumberUs",
+        "bic", "isJoint", "isOffshore",
+        "averageBalance30d", "averageBalance90d", "transactionCount30d",
+        "totalDepositsYtd", "totalWithdrawalsYtd", "accountPurpose", "linkedProductId"
+      ]
+    },
+    {
+      "@id": "bank:Product",
+      "@type": "owl:Class",
+      "rdfs:label": "Product",
+      "rdfs:comment": "A financial product or service offered by a financial institution",
+      "rdfs:subClassOf": { "@id": "schema:Product" },
+      "bank:attributes": [
+        "productId", "productName", "category", "subCategory", "currency",
+        "minAmount", "maxAmount", "interestRateApr", "feeStructure",
+        "jurisdiction", "isIslamic", "targetSegment", "isDigitalOnly",
+        "termLengthMonths", "renewableFlag", "earlyRepaymentPenalty",
+        "introductoryRate", "introPeriodMonths"
+      ]
+    },
+    {
+      "@id": "bank:Transaction",
+      "@type": "owl:Class",
+      "rdfs:label": "Transaction",
+      "rdfs:comment": "A financial event involving movement of value between accounts or parties",
+      "rdfs:subClassOf": { "@id": "schema:FinancialEvent" },
+      "bank:attributes": [
+        "transactionId", "type", "paymentScheme", "amount", "currency",
+        "fxRate", "timestamp", "status", "channel", "reference",
+        "counterpartyName", "counterpartyBic", "purposeCode",
+        "isCrossBorder", "isRealTime", "isCryptoSettlement",
+        "feeAmount", "feeCurrency", "initiatorType", "reconciliationStatus",
+        "settlementDate", "valueDate", "endToEndId", "clearingSystemRef",
+        "sourceAccountId"
+      ]
+    },
+    {
+      "@id": "bank:Regulation",
+      "@type": "owl:Class",
+      "rdfs:label": "Regulation",
+      "rdfs:comment": "A regulatory framework or rule applicable to banking operations",
+      "bank:attributes": [
+        "regulationId", "name", "jurisdiction", "category", "subCategory",
+        "yearIntroduced", "yearEffective", "isActive", "enforcementBody",
+        "description", "penaltyFramework",
+        "jurisdictionLevel", "applicableEntityTypes", "reportingFrequency",
+        "reportingThreshold"
+      ]
+    },
+    {
+      "@id": "bank:Risk",
+      "@type": "owl:Class",
+      "rdfs:label": "Risk",
+      "rdfs:comment": "A risk exposure or risk type that a financial institution must manage",
+      "bank:attributes": [
+        "riskId", "riskType", "riskSubType", "category", "severity",
+        "jurisdiction", "description", "regulatoryCapitalCharge",
+        "riskWeight", "probabilityDefault", "lossGivenDefault",
+        "exposureAtDefault",
+        "mitigationStrategy", "riskOwner", "lastReviewDate",
+        "nextReviewDate", "residualSeverity"
+      ]
+    },
+    {
+      "@id": "bank:ESG_Metric",
+      "@type": "owl:Class",
+      "rdfs:label": "ESG Metric",
+      "rdfs:comment": "Environmental, Social, and Governance performance metrics for sustainability reporting",
+      "bank:attributes": [
+        "esgId", "category", "metricName", "metricValue", "unit", "year",
+        "scope", "reportingStandard", "assuranceLevel", "jurisdiction",
+        "isMandatory", "targetValue", "baselineYear",
+        "metricType", "dataSource", "calculationMethodology", "thirdPartyVerified"
+      ]
+    },
+    {
+      "@id": "bank:OpenBankingAPI",
+      "@type": "owl:Class",
+      "rdfs:label": "Open Banking API",
+      "rdfs:comment": "An API endpoint exposed under open banking regulations for third-party access",
+      "bank:attributes": [
+        "apiId", "apiName", "standard", "jurisdiction", "endpointType",
+        "version", "isActive", "throttlingLimit", "authProtocol",
+        "description"
+      ]
+    },
+    {
+      "@id": "bank:Party",
+      "@type": "owl:Class",
+      "rdfs:label": "Party",
+      "rdfs:comment": "A natural person or legal entity involved in banking relationships",
+      "rdfs:subClassOf": { "@id": "schema:Person" },
+      "bank:attributes": [
+        "partyId", "partyType", "role", "firstName", "lastName",
+        "organizationName", "dateOfBirth", "nationality", "countryOfResidence",
+        "taxResidency", "leiCode", "isPoliticallyExposed"
+      ]
+    },
+    {
+      "@id": "bank:Jurisdiction",
+      "@type": "owl:Class",
+      "rdfs:label": "Jurisdiction",
+      "rdfs:comment": "A geographic or regulatory jurisdiction (US, UK, EU, IN, or sub-division)",
+      "bank:attributes": [
+        "jurisdictionId", "name", "code", "region", "currency",
+        "regulatoryBody", "dataProtectionLaw", "openBankingStandard",
+        "realTimePaymentScheme", "centralBankRate",
+        "sovereignCreditRating", "gdpTrillions", "populationMillions"
+      ]
+    },
+    {
+      "@id": "bank:ModelRisk",
+      "@type": "owl:Class",
+      "rdfs:label": "Model Risk",
+      "rdfs:comment": "Risk arising from the use of AI/ML and quantitative models in banking decisions",
+      "rdfs:subClassOf": { "@id": "bank:Risk" },
+      "bank:attributes": [
+        "modelId", "modelName", "modelType", "modelUse", "validationStatus",
+        "biasTested", "explainabilityScore", "version",
+        "trainingDataSize", "accuracyMetric", "lastValidatedDate",
+        "nextValidationDue", "modelOwner", "monitoringFrequency"
+      ]
+    },
+    {
+      "@id": "bank:DigitalAsset",
+      "@type": "owl:Class",
+      "rdfs:label": "Digital Asset",
+      "rdfs:comment": "Cryptocurrencies, tokenized assets, and central bank digital currencies (CBDC)",
+      "bank:attributes": [
+        "assetId", "assetName", "assetType", "tokenStandard", "blockchain",
+        "isCbdc", "jurisdiction", "marketCap", "volatilityScore",
+        "circulatingSupply", "maxSupply", "dailyVolume", "allTimeHigh",
+        "consensusMechanism"
+      ]
+    },
+    {
+      "@id": "bank:Branch",
+      "@type": "owl:Class",
+      "rdfs:label": "Branch",
+      "rdfs:comment": "A physical or digital office location of a financial institution providing banking services",
+      "rdfs:subClassOf": { "@id": "schema:LocalBusiness" },
+      "bank:attributes": [
+        "branchId", "branchName", "institutionId", "branchType", "address",
+        "city", "stateProvince", "postalCode", "country", "jurisdiction",
+        "phoneNumber", "bicCode", "openedDate", "isActive", "servicesOffered",
+        "employeeCount", "mondayHours", "tuesdayHours", "wednesdayHours",
+        "thursdayHours", "fridayHours", "saturdayHours",
+        "lunchtimeClosing", "lunchtimeOpening"
+      ]
+    },
+    {
+      "@id": "bank:Card",
+      "@type": "owl:Class",
+      "rdfs:label": "Card",
+      "rdfs:comment": "A payment card (credit, debit, prepaid, or charge) linked to an account or customer",
+      "rdfs:subClassOf": { "@id": "schema:PaymentCard" },
+      "bank:attributes": [
+        "cardId", "cardType", "cardNetwork", "cardProductName",
+        "institutionId", "accountId", "customerId", "cardholderName",
+        "expiryDate", "issuedDate", "status",
+        "isContactless", "isTokenized", "isVirtual",
+        "creditLimit", "cashLimit", "cardProgram", "cardBrand",
+        "rewardsProgram", "annualFee", "currency"
+      ]
+    },
+    {
+      "@id": "bank:LoanAgreement",
+      "@type": "owl:Class",
+      "rdfs:label": "Loan Agreement",
+      "rdfs:comment": "A formal contractual agreement between a lender and borrower detailing loan terms and conditions",
+      "rdfs:subClassOf": { "@id": "schema:LoanOrCredit" },
+      "bank:attributes": [
+        "loanId", "loanType", "productId", "institutionId", "customerId",
+        "principalAmount", "currency", "interestRateFixed", "interestRateMargin",
+        "benchmarkRate", "originationDate", "maturityDate",
+        "amortizationType", "loanTermMonths", "repaymentFrequency",
+        "outstandingBalance", "status", "loanPurpose", "riskRating",
+        "covenants", "isImpaired", "nplFlag", "restructuringFlag"
+      ]
+    },
+    {
+      "@id": "bank:Collateral",
+      "@type": "owl:Class",
+      "rdfs:label": "Collateral",
+      "rdfs:comment": "An asset pledged by a borrower to secure a loan or other credit exposure",
+      "rdfs:subClassOf": { "@id": "schema:Thing" },
+      "bank:attributes": [
+        "collateralId", "loanId", "collateralType", "description",
+        "estimatedValue", "valuationDate", "valuationCurrency",
+        "valuationMethod", "isPerfected", "lienPosition", "location",
+        "custodian", "insurancePolicyRef", "revaluationFrequency"
+      ]
+    },
+    {
+      "@id": "bank:Application",
+      "@type": "owl:Class",
+      "rdfs:label": "Application",
+      "rdfs:comment": "A customer's application for a financial product or service, tracking the full lifecycle from submission to decision",
+      "bank:attributes": [
+        "applicationId", "applicationType", "productId", "customerId",
+        "institutionId", "submittedDate", "decisionDate", "decision",
+        "decisionReason", "requestedAmount", "approvedAmount", "currency",
+        "applicationChannel", "creditScoreAtApplication",
+        "incomeVerified", "employmentVerified", "isAutomatedDecision",
+        "documentsSubmitted", "underwritingModelId", "saleChannel"
+      ]
+    },
+    {
+      "@id": "bank:ComplianceAlert",
+      "@type": "owl:Class",
+      "rdfs:label": "Compliance Alert",
+      "rdfs:comment": "An alert generated by compliance monitoring systems for AML, sanctions, fraud, or regulatory screening",
+      "bank:attributes": [
+        "alertId", "transactionId", "alertType", "alertReason", "severity",
+        "status", "generatedDate", "reviewedDate", "reviewedBy",
+        "disposition", "escalatedTo", "regulationId", "riskScore",
+        "isFalsePositive", "suspectedSanctionsBody", "suspectedCountry"
+      ]
+    },
+    {
+      "@id": "bank:Fee",
+      "@type": "owl:Class",
+      "rdfs:label": "Fee",
+      "rdfs:comment": "A fee or charge applied by a financial institution for services, products, or transactions",
+      "bank:attributes": [
+        "feeId", "feeType", "feeName", "institutionId", "productId",
+        "accountId", "transactionId",
+        "amount", "currency", "frequency", "billingPeriod",
+        "waiverConditions", "isRegulatory", "isRefundable",
+        "taxDeductible", "description"
+      ]
+    },
+    {
+      "@id": "bank:Communication",
+      "@type": "owl:Class",
+      "rdfs:label": "Communication",
+      "rdfs:comment": "A communication sent from a financial institution to a customer, including regulatory disclosures, statements, alerts, and marketing",
+      "bank:attributes": [
+        "communicationId", "customerId", "institutionId",
+        "communicationType", "channel", "sentDate", "receivedDate",
+        "subject", "contentSummary", "deliveryStatus",
+        "isRegulatoryRequired", "regulationId", "consentReference",
+        "attachmentsCount", "sizeBytes"
+      ]
+    },
+    {
+      "@id": "bank:Vendor",
+      "@type": "owl:Class",
+      "rdfs:label": "Vendor",
+      "rdfs:comment": "A third-party service provider engaged by a financial institution for technology, operations, or professional services",
+      "rdfs:subClassOf": { "@id": "schema:Organization" },
+      "bank:attributes": [
+        "vendorId", "vendorName", "vendorType", "jurisdiction", "category",
+        "servicesProvided", "contractStartDate", "contractEndDate",
+        "contractValue", "isCritical", "criticalityRating",
+        "cyberRiskRating", "hasSubprocessor", "dueDiligenceDate",
+        "dueDiligenceStatus", "dataSharedCategories", "bcpTested",
+        "soxRelevant"
+      ]
+    },
+    {
+      "@id": "bank:ExchangeRate",
+      "@type": "owl:Class",
+      "rdfs:label": "Exchange Rate",
+      "rdfs:comment": "An FX exchange rate quote between two currencies, including bid/ask/mid rates and forward points",
+      "bank:attributes": [
+        "rateId", "baseCurrency", "quoteCurrency",
+        "bidRate", "askRate", "midRate",
+        "rateDate", "rateTimestamp", "source",
+        "bankInstitutionId", "businessHourFlag",
+        "forwardPoints1m", "forwardPoints3m",
+        "forwardPoints6m", "forwardPoints1y"
+      ]
+    },
+    {
+      "@id": "bank:Employee",
+      "@type": "owl:Class",
+      "rdfs:label": "Employee",
+      "rdfs:comment": "An employee of a financial institution",
+      "rdfs:subClassOf": { "@id": "schema:Person" },
+      "bank:attributes": [
+        "employeeId", "firstName", "lastName", "institutionId",
+        "department", "jobTitle", "employmentType", "startDate",
+        "isActive", "branchId", "reportingManager",
+        "professionalCertifications", "riskTradingApprovalLevel"
+      ]
+    },
+    {
+      "@id": "bank:InvolvedPartyRole",
+      "@type": "rdfs:Datatype",
+      "rdfs:label": "Involved Party Role",
+      "rdfs:comment": "Enumeration of roles a party can have in a transaction: originator, beneficiary, counterparty, intermediary, guarantor"
+    },
+
+    {
+      "@id": "bank:owns",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "owns",
+      "rdfs:comment": "Links a Customer to an Account they hold. Cardinality: Customer may own 0..* Accounts. Account has exactly 1..* Customers as owners.",
+      "rdfs:domain": { "@id": "bank:Customer" },
+      "rdfs:range": { "@id": "bank:Account" }
+    },
+    {
+      "@id": "bank:hasAccount",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "has account",
+      "rdfs:comment": "Links a Financial Institution to an Account it services. Cardinality: Institution has 0..* Accounts.",
+      "rdfs:domain": { "@id": "bank:FinancialInstitution" },
+      "rdfs:range": { "@id": "bank:Account" }
+    },
+    {
+      "@id": "bank:appliesTo",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "applies to",
+      "rdfs:comment": "Links a Regulation to the entities it governs. Inverse of compliesWith.",
+      "rdfs:domain": { "@id": "bank:Regulation" },
+      "rdfs:range": { "@id": "bank:FinancialInstitution" },
+      "owl:inverseOf": { "@id": "bank:compliesWith" }
+    },
+    {
+      "@id": "bank:governs",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "governs",
+      "rdfs:comment": "Links a Regulation to the Transaction types it covers",
+      "rdfs:domain": { "@id": "bank:Regulation" },
+      "rdfs:range": { "@id": "bank:Transaction" }
+    },
+    {
+      "@id": "bank:originatesFrom",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "originates from",
+      "rdfs:comment": "Links a Transaction to the Account it debits. Cardinality: Transaction originates from exactly 1 Account.",
+      "rdfs:domain": { "@id": "bank:Transaction" },
+      "rdfs:range": { "@id": "bank:Account" }
+    },
+    {
+      "@id": "bank:benefits",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "benefits",
+      "rdfs:comment": "Links a Product to the Customer segment it targets",
+      "rdfs:domain": { "@id": "bank:Product" },
+      "rdfs:range": { "@id": "bank:Customer" }
+    },
+    {
+      "@id": "bank:classifiedAs",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "classified as",
+      "rdfs:comment": "Links a Risk to the entity it classifies",
+      "rdfs:domain": { "@id": "bank:Risk" },
+      "rdfs:range": { "@id": "bank:Transaction" }
+    },
+    {
+      "@id": "bank:registeredIn",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "registered in",
+      "rdfs:comment": "Links a Financial Institution to its Jurisdiction of incorporation",
+      "rdfs:domain": { "@id": "bank:FinancialInstitution" },
+      "rdfs:range": { "@id": "bank:Jurisdiction" }
+    },
+    {
+      "@id": "bank:locatedIn",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "located in",
+      "rdfs:comment": "Links a Customer to their Jurisdiction of residence",
+      "rdfs:domain": { "@id": "bank:Customer" },
+      "rdfs:range": { "@id": "bank:Jurisdiction" }
+    },
+    {
+      "@id": "bank:hasProduct",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "has product",
+      "rdfs:comment": "Links a Financial Institution to the Products it offers",
+      "rdfs:domain": { "@id": "bank:FinancialInstitution" },
+      "rdfs:range": { "@id": "bank:Product" }
+    },
+    {
+      "@id": "bank:compliesWith",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "complies with",
+      "rdfs:comment": "Links a Financial Institution to the Regulations it must follow. Inverse of appliesTo.",
+      "rdfs:domain": { "@id": "bank:FinancialInstitution" },
+      "rdfs:range": { "@id": "bank:Regulation" },
+      "owl:inverseOf": { "@id": "bank:appliesTo" }
+    },
+    {
+      "@id": "bank:subjectTo",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "subject to",
+      "rdfs:comment": "Links a Risk to the Regulation that governs its management",
+      "rdfs:domain": { "@id": "bank:Risk" },
+      "rdfs:range": { "@id": "bank:Regulation" }
+    },
+    {
+      "@id": "bank:reports",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "reports",
+      "rdfs:comment": "Links a Financial Institution to its ESG disclosures for a given reporting year",
+      "rdfs:domain": { "@id": "bank:FinancialInstitution" },
+      "rdfs:range": { "@id": "bank:ESG_Metric" }
+    },
+    {
+      "@id": "bank:involvesParty",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "involves party",
+      "rdfs:comment": "Links a Transaction to the Parties involved with a specific role (originator, beneficiary, counterparty, intermediary)",
+      "rdfs:domain": { "@id": "bank:Transaction" },
+      "rdfs:range": { "@id": "bank:Party" }
+    },
+    {
+      "@id": "bank:tradesDigitalAsset",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "trades digital asset",
+      "rdfs:comment": "Links a Financial Institution to the Digital Assets it supports for trading, custody, or settlement",
+      "rdfs:domain": { "@id": "bank:FinancialInstitution" },
+      "rdfs:range": { "@id": "bank:DigitalAsset" }
+    },
+    {
+      "@id": "bank:exposesAPI",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "exposes API",
+      "rdfs:comment": "Links a Financial Institution to its Open Banking API endpoints",
+      "rdfs:domain": { "@id": "bank:FinancialInstitution" },
+      "rdfs:range": { "@id": "bank:OpenBankingAPI" }
+    },
+    {
+      "@id": "bank:hasDigitalAsset",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "has digital asset",
+      "rdfs:comment": "Links a Customer to their Digital Asset holdings",
+      "rdfs:domain": { "@id": "bank:Customer" },
+      "rdfs:range": { "@id": "bank:DigitalAsset" }
+    },
+    {
+      "@id": "bank:operates",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "operates",
+      "rdfs:comment": "Links a Financial Institution to the Branches it operates. Cardinality: Institution operates 1..* Branches.",
+      "rdfs:domain": { "@id": "bank:FinancialInstitution" },
+      "rdfs:range": { "@id": "bank:Branch" }
+    },
+    {
+      "@id": "bank:employs",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "employs",
+      "rdfs:comment": "Links a Financial Institution or Branch to its Employees",
+      "rdfs:domain": { "@id": "bank:FinancialInstitution" },
+      "rdfs:range": { "@id": "bank:Employee" }
+    },
+    {
+      "@id": "bank:issuedBy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "issued by",
+      "rdfs:comment": "Links a Card to the Financial Institution that issued it",
+      "rdfs:domain": { "@id": "bank:Card" },
+      "rdfs:range": { "@id": "bank:FinancialInstitution" }
+    },
+    {
+      "@id": "bank:linkedTo",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "linked to",
+      "rdfs:comment": "Links a Card to the Account it is linked to for billing and transactions",
+      "rdfs:domain": { "@id": "bank:Card" },
+      "rdfs:range": { "@id": "bank:Account" }
+    },
+    {
+      "@id": "bank:securedBy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "secured by",
+      "rdfs:comment": "Links a LoanAgreement to the Collateral that secures it. Cardinality: Loan secured by 0..* Collateral items. Collateral secures exactly 1 Loan.",
+      "rdfs:domain": { "@id": "bank:LoanAgreement" },
+      "rdfs:range": { "@id": "bank:Collateral" }
+    },
+    {
+      "@id": "bank:appliedBy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "applied by",
+      "rdfs:comment": "Links an Application to the Customer who submitted it",
+      "rdfs:domain": { "@id": "bank:Application" },
+      "rdfs:range": { "@id": "bank:Customer" }
+    },
+    {
+      "@id": "bank:generated",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "generated",
+      "rdfs:comment": "Links a ComplianceAlert to the Transaction that triggered it",
+      "rdfs:domain": { "@id": "bank:ComplianceAlert" },
+      "rdfs:range": { "@id": "bank:Transaction" }
+    },
+    {
+      "@id": "bank:triggers",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "triggers",
+      "rdfs:comment": "Links a ComplianceAlert to the Regulation it was generated under",
+      "rdfs:domain": { "@id": "bank:ComplianceAlert" },
+      "rdfs:range": { "@id": "bank:Regulation" }
+    },
+    {
+      "@id": "bank:charges",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "charges",
+      "rdfs:comment": "Links a Fee to the Account or Transaction it is applied to",
+      "rdfs:domain": { "@id": "bank:Fee" },
+      "rdfs:range": { "@id": "bank:Account" }
+    },
+    {
+      "@id": "bank:sentTo",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "sent to",
+      "rdfs:comment": "Links a Communication to the Customer it was sent to",
+      "rdfs:domain": { "@id": "bank:Communication" },
+      "rdfs:range": { "@id": "bank:Customer" }
+    },
+    {
+      "@id": "bank:providesRate",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "provides rate",
+      "rdfs:comment": "Links a Financial Institution to the ExchangeRate quotes it provides or uses",
+      "rdfs:domain": { "@id": "bank:FinancialInstitution" },
+      "rdfs:range": { "@id": "bank:ExchangeRate" }
+    },
+    {
+      "@id": "bank:engages",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "engages",
+      "rdfs:comment": "Links a Financial Institution to its Vendors (third-party service providers)",
+      "rdfs:domain": { "@id": "bank:FinancialInstitution" },
+      "rdfs:range": { "@id": "bank:Vendor" }
+    },
+    {
+      "@id": "bank:appliesFor",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "applies for",
+      "rdfs:comment": "Links an Application to the Product the customer is applying for",
+      "rdfs:domain": { "@id": "bank:Application" },
+      "rdfs:range": { "@id": "bank:Product" }
+    }
+  ]
+}

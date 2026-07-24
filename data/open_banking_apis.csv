@@ -1,0 +1,17 @@
+apiId,apiName,standard,jurisdiction,endpointType,version,isActive,throttlingLimit,authProtocol,description
+API-US-001,Account Information Service,FDX,US,account_info,6.0,true,1000,OAuth2_mTLS,"Retrieve account balances, transactions, and account details for consumer and business accounts"
+API-US-002,Payment Initiation Service,FDX,US,payment_initiation,6.0,true,500,OAuth2_mTLS,Initiate and manage payments including ACH wire and real-time payments
+API-US-003,Funds Confirmation Service,FDX,US,funds_confirmation,6.0,true,2000,OAuth2_mTLS,"Verify available funds in a customer account for a specified amount before transaction completion"
+API-UK-001,Account Information API,CMA,UK,account_info,3.1.11,true,3000,OAuth2_mTLS,Read access to account balances transactions and standing orders (UK Open Banking Standard)
+API-UK-002,Payment Initiation API,CMA,UK,payment_initiation,3.1.11,true,1000,OAuth2_mTLS,Initiate domestic and international payments including standing orders and bulk payments
+API-UK-003,Confirmation of Funds API,CMA,UK,funds_confirmation,3.1.11,true,5000,OAuth2_mTLS,Real-time confirmation of available funds for card payments and direct debits
+API-EU-001,Account Information Service (AISP),PSD2,EU,account_info,1.0,true,2000,OAuth2_mTLS,PSD2 compliant account information service with SCA exemptions for low-value payments
+API-EU-002,Payment Initiation Service (PISP),PSD2,EU,payment_initiation,1.0,true,800,OAuth2_mTLS,PSD2 compliant payment initiation with strong customer authentication for high-value transactions
+API-EU-003,Consent Management API,PSD2,EU,consent,1.0,true,5000,OAuth2_mTLS,Manage customer consent preferences and revocation with granular data access controls
+API-EU-004,Customer Data API,PSD2,EU,customer_data,1.0,true,1500,OAuth2_mTLS,Access customer demographic and KYC data with explicit consent for identity verification services
+API-IN-001,Account Aggregator FIP API,AA,IN,financial_information,2.0,true,5000,OAuth2_mTLS,Financial Information Provider (FIP) API for sharing customer account data with consent under India Stack AA framework
+API-IN-002,Account Aggregator FIU API,AA,IN,financial_information_user,2.0,true,3000,OAuth2_mTLS,Financial Information User (FIU) API for requesting and consuming consented financial data from FIPs
+API-IN-003,UPI PSP API,UPI,IN,payment_initiation,2.1.0,true,10000,OAuth2,UPI Payment Service Provider API for UPI transaction processing mandate management and dispute resolution
+API-IN-004,OCEN Loan API,OCEN,IN,loan_orchestration,1.0,true,2000,OAuth2,Open Credit Enablement Network API for standardizing digital lending workflow between lenders LSPs and EBPs
+API-IN-005,Aadhaar eKYC API,UIDAI,IN,identity_verification,2.5,true,15000,JWT_Auth,Aadhaar-based eKYC API for paperless identity verification and customer onboarding
+API-IN-006,AA Consent Manager API,AA,IN,consent,2.0,true,5000,OAuth2_mTLS,Artifact-based consent management API for creating approving and revoking financial data sharing consents
